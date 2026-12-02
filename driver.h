@@ -1,29 +1,14 @@
 #pragma once
-#ifndef DRIVER.H
-#define DRIVER
+#ifndef DRIVER_H
+#define DRIVER_H
 
-typedef enum {
-    U4,
-    RETURN,
-    VOID
-} KEYWORD;
+#define POS_PUNTO_JAEN 1
 
-typedef enum {
-    OPEN,
-    CLOSE
-} PARENTHESIS;
+#define LONG_MAX_TOKEN 16
 
-typedef enum {
-    OPEN,
-    CLOSE
-} BRACE;
-
-typedef enum {
-    IDENTIFIER,
-    CONSTANT,
-    KEYWORD,
-    PARENTHESIS,
-    BRACE
-} Token;
+// Codigos return
+#define ERR_NO_PUNTO_JAEN 1
+#define ERR_ABRIR_JAEN 2
+#define ERR_LEXER 3
 
 #endif

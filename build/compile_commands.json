@@ -1,0 +1,12 @@
+[
+{
+  "directory": "/home/jose/JaenPL/build",
+  "command": "/usr/bin/cc  -I/home/jose/JaenPL -I/home/jose/JaenPL/lexer -g -Wall -Wextra -g -fsanitize=address,undefined -std=c17 -o CMakeFiles/driver.dir/driver.c.o -c /home/jose/JaenPL/driver.c",
+  "file": "/home/jose/JaenPL/driver.c"
+},
+{
+  "directory": "/home/jose/JaenPL/build",
+  "command": "/usr/bin/cc  -I/home/jose/JaenPL -I/home/jose/JaenPL/lexer -g -Wall -Wextra -g -fsanitize=address,undefined -std=c17 -o CMakeFiles/driver.dir/lexer/lexer.c.o -c /home/jose/JaenPL/lexer/lexer.c",
+  "file": "/home/jose/JaenPL/lexer/lexer.c"
+}
+]

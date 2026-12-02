@@ -1,0 +1,1 @@
+/usr/bin/cc -g -fsanitize=address,undefined CMakeFiles/driver.dir/driver.c.o CMakeFiles/driver.dir/lexer/lexer.c.o -o driver 
