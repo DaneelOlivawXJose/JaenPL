@@ -20,7 +20,7 @@ int main(int argc, char* argv[])
         printf("[QUITAR] Archivo .jaen encontrado\n");
         // Abrir archivo
 
-        // EMPIEZA EL LEXER
+        // EMPIEZA EL LEXER MARICOON
         int res_lexer = lexer_main(argv[POS_PUNTO_JAEN]);
         if (res_lexer == 0)
         {

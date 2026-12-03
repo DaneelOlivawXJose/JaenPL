@@ -26,11 +26,19 @@ typedef enum {
 } TokenKind;
 
 typedef struct {
-    TokenKind tokenKind;
-
-    // If its keyword or identifier 
-    char* value;
+    TokenKind   tipo;
+    const char *inicio;    // apunta DENTRO del buffer
+    int         longitud;
+    int         linea;
 } Token;
+
+
+
+typedef struct {
+    const char* inicio;
+    const char* actual;
+    int linea;
+} Lexer;
 
 int lexer_main(char* archivo_jaen_text);
 
