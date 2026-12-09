@@ -16,14 +16,56 @@
 */
 
 typedef enum {
-    IDENTIFIER,
+    TOK_IDENTIFIER,
     CONSTANT,
-    KEYWORD,
-    OPEN_PARENTHESIS,
-    CLOSE_PARENTHESIS,
-    OPEN_BRACE,
-    CLOSE_BRACE
+    TOK_IF,
+    TOK_NEWLINE,
+    TOK_WHILE,
+    TOK_U4,
+    TOK_U8,
+    TOK_OPEN_PARENTHESIS,
+    TOK_CLOSE_PARENTHESIS,
+    TOK_OPEN_BRACE,
+    TOK_CLOSE_BRACE,
+    TOK_EOF,
+    TOK_ERROR,
+    TOK_RET,
+    TOK_HEX,
+    TOK_BIN,
+    TOK_INT,
+    TOK_DECIMAL,
+    TOK_DEBUG
 } TokenKind;
+
+typedef struct { 
+    const char *texto;
+    TokenKind tipo;
+} PalabraReservada;
+
+static const PalabraReservada reservadas[] = {
+    { "if",    TOK_IF },
+    { "while", TOK_WHILE },
+    { "u4",    TOK_U4 },
+    { "u8",    TOK_U8 },
+    { "ret",   TOK_RET },
+};
+
+typedef struct { 
+    const char texto;
+    TokenKind tipo;
+} SimbolosReservados;
+
+static const SimbolosReservados simbolos[] = {
+    { '{',    TOK_OPEN_BRACE },
+    { '}',    TOK_CLOSE_BRACE },
+    { '(',    TOK_OPEN_PARENTHESIS },
+    { ')',    TOK_CLOSE_PARENTHESIS },
+    { '\n',   TOK_NEWLINE },
+    { '\0',   TOK_EOF }
+};
+
+#define N_RESERVADAS (sizeof(reservadas) / sizeof(reservadas[0]))
+#define N_SIMBOLOS (sizeof(simbolos) / sizeof(simbolos[0]))
 
 typedef struct {
     TokenKind   tipo;
