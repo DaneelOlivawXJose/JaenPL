@@ -1,0 +1,3 @@
+tests/**/*.jaen      -text
+tests/**/*.expected  -text
+*.sh                 text eol=lf

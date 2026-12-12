@@ -1,0 +1,14 @@
+HH Configuracion de un pin GPIO de un microcontrolador
+void configurar_pin(u8 pin):
+    u32 moder = 0x4002_0000
+    u32 mascara = 0b11 << (pin * 2)
+    moder = moder & ~mascara
+    moder = moder | 0b01 << (pin * 2)
+    moder = moder ^ 0xFF
+    bool activo = (moder >> pin) & 1 != 0
+    if !activo || pin >= 16:
+        ret
+    end
+    moder = moder << 1
+    moder = moder >> 2
+end

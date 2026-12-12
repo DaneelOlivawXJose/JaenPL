@@ -2,7 +2,7 @@
 #ifndef DRIVER_H
 #define DRIVER_H
 
-#define POS_PUNTO_JAEN 1
+#define POS_PUNTO_JAEN 2
 
 #define LONG_MAX_TOKEN 16
 

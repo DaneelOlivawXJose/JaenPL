@@ -1,0 +1,17 @@
+name: Tests del lexer
+
+on: [push, pull_request]
+
+jobs:
+  lexer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compilar
+        run: |
+          cmake -S . -B build
+          cmake --build build
+
+      - name: Ejecutar tests
+        run: bash tests/run_lexer_tests.sh

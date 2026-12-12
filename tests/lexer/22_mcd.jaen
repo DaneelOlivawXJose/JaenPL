@@ -1,0 +1,14 @@
+HH Maximo comun divisor (algoritmo de Euclides)
+u32 mcd(u32 a, u32 b):
+    while b != 0:
+        r := a % b
+        a = b
+        b = r
+    end
+    ret a
+end
+
+i32 main():
+    out("mcd(48, 18) = {mcd(48, 18)}\n")
+    ret 0
+end

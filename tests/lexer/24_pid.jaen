@@ -1,0 +1,17 @@
+HH Controlador PID discreto para un motor
+f32 pid(f32 referencia, f32 medida, f32 dt):
+    f32 kp = 1.5
+    f32 ki = 0.25
+    f32 kd = 0.05
+    f32 error = referencia - medida
+    f32 integral = 0.0
+    integral += error * dt
+    f32 derivada = (error - 0.0) / dt
+    f32 salida = kp * error + ki * integral + kd * derivada
+    if salida > 12.0:
+        salida = 12.0
+    elsif salida < -12.0:
+        salida = -12.0
+    end
+    ret salida
+end

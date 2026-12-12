@@ -1,0 +1,8 @@
+out("hola mundo")
+c := 'a'
+n := '\n'
+q := '\''
+s := "dice \"hola\" {x + 1}\n"
+r := "barra \\ final"
+v := ""
+t := "año"

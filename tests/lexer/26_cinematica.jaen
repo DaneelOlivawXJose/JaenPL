@@ -1,0 +1,8 @@
+HH Alcance de un brazo planar de 2 articulaciones
+f64 alcance(f64 l1, f64 l2, f64 x, f64 y):
+    f64 d = (x ** 2 + y ** 2) ** 0.5
+    if d > l1 + l2 || d < 0.0:
+        ret -1.0
+    end
+    ret d
+end

@@ -1,0 +1,14 @@
+HH Calcula el factorial de un numero
+u64 factorial(u32 num):
+    u64 resultado = 1
+    for u32 i from 1 to num:
+        resultado *= i
+    end
+    ret resultado
+end
+
+i32 main():
+    u64 f = factorial(5)
+    out("5! = {f}\n")
+    ret 0
+end

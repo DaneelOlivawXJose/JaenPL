@@ -7,6 +7,11 @@
 #include "driver.h"
 #include "lexer.h"
 
+#define DEPURAR(...) fprintf(stderr, __VA_ARGS__)
+
+// Admito exponentes con **
+// Cambio, ahora delimita :, como en pyhton las funciones
+
 /*
 
     siguiente_token()
@@ -19,7 +24,7 @@
 │
 ├── 2. inicio = actual                    ← aquí empieza el token
 │
-├── 3. ¿mirar() == '\0'?  ──sí──▶  token EOF
+├── 3. ¿mirar() == '\0'?  ──sí──  token EOF
 │
 ├── 4. c = avanzar()                      ← el PRIMER carácter decide la rama
 │
@@ -47,20 +52,20 @@
 ├── ¿c == '\n'?  → linea++  → NEWLINE
 │
 ├── RAMA DE SÍMBOLOS (switch sobre c):
-│     '(' → PAREN_ABRE      ')' → PAREN_CIERRA
-│     '{' → LLAVE_ABRE      '}' → LLAVE_CIERRA
-│     ','  → COMA           '~' → NOT_BITS
+│     '(' → PAREN_ABRE      ')' → PAREN_CIERRA --
+│     '{' → LLAVE_ABRE      '}' → LLAVE_CIERRA --
+│     ','  → COMA           '~' → NOT_BITS  --
 │
-│     '+' → coincide('+') ? MAS_MAS
-│         : coincide('=') ? MAS_IGUAL
-│         :                 MAS
-│     '-' → igual: MENOS_MENOS / MENOS_IGUAL / MENOS
-│     '*' → coincide('=') ? POR_IGUAL   : POR
-│     '/' → coincide('=') ? ENTRE_IGUAL : ENTRE
-│     '%' → coincide('=') ? RESTO_IGUAL : RESTO
-│     '=' → coincide('=') ? IGUAL_IGUAL : IGUAL
-│     '!' → coincide('=') ? DISTINTO    : ERROR (en Jaén se usa 'not')
-│     ':' → coincide('=') ? DECLARA     : ERROR (':' suelto no existe en v0.1)
+│     '+' → coincide('+') ? MAS_MAS --
+│         : coincide('=') ? MAS_IGUAL --
+│         :                 MAS --
+│     '-' → igual: MENOS_MENOS / MENOS_IGUAL / MENOS --
+│     '*' → coincide('=') ? POR_IGUAL   : POR --
+│     '/' → coincide('=') ? ENTRE_IGUAL : ENTRE --
+│     '%' → coincide('=') ? RESTO_IGUAL : RESTO --
+│     '=' → coincide('=') ? IGUAL_IGUAL : IGUAL --
+│     '!' → coincide('=') ? DISTINTO    : ERROR --
+│     ':' → coincide('=') ? DECLARA     : ERROR --
 │     '<' → coincide('<') ? (coincide('=') ? SHL_IGUAL : SHL)
 │         : coincide('=') ? MENOR_IGUAL
 │         :                 MENOR
@@ -115,7 +120,7 @@ char* leer_archivo_completo(const char* archivo_jaen_text)
     FILE *archivo_jaen = fopen(archivo_jaen_text, "rb");
     if (archivo_jaen == NULL)
     {
-        printf("NO se puede abrir el archivo PERRRRROOOOOO");
+        DEPURAR("NO se puede abrir el archivo PERRRRROOOOOO");
         return NULL;
     }
 
@@ -156,7 +161,7 @@ void analizar_comentarios(Lexer* lx, int* flag)
     // Comentario en linea
     if(mirar(lx) == 'H' && mirar_siguiente(lx) == 'H' && mirar_n(lx, 2) != '8')
     {
-        printf("  %i  Comentario en linea HH \n", lx->linea);
+        DEPURAR("  %i  Comentario en linea HH \n", lx->linea);
         *flag = 1;
         // Avanzo hasta \n
         while(mirar(lx) != '\n' && mirar(lx) != '\0')
@@ -168,7 +173,7 @@ void analizar_comentarios(Lexer* lx, int* flag)
     // Comentario de varias lineas
     if(mirar(lx) == 'H' && mirar_siguiente(lx) == 'H' && mirar_n(lx, 2) == '8' && mirar_n(lx, 3) == '8')
     {
-        printf("  %i  Comentario en varias lineas HH88 .... 88HH \n", lx->linea);
+        DEPURAR("  %i  Comentario en varias lineas HH88 .... 88HH \n", lx->linea);
         // Avanzo hasta cerrar el comentario
         while(!(mirar(lx) == '8' && mirar_siguiente(lx) == '8' && mirar_n(lx, 2) == 'H' && mirar_n(lx, 3) == 'H'))
         {
@@ -177,6 +182,12 @@ void analizar_comentarios(Lexer* lx, int* flag)
                 *flag = 0;
                 return;
             }
+
+            if(mirar(lx) == '\n')
+            {
+                lx->linea++;
+            }
+
             avanzar(lx);
         }
         avanzar(lx);
@@ -199,10 +210,175 @@ Token analizar_simbolos(Lexer* lx, int* flag)
 
     for (unsigned int i = 0; i < N_SIMBOLOS; i++)
     {
-        if(simbolos[i].texto == c)
+        if(simbolos[i].texto == c || c == '"' || c == '\'')
         {
             avanzar(lx);
-            ret_tok = crear_token(lx, simbolos[i].tipo);
+            if (c == '+')
+            {
+                if (mirar(lx) == '=')
+                {
+                    avanzar(lx);
+                    ret_tok = crear_token(lx, TOK_MAS_IGUAL);
+                } else if (mirar(lx) == '+') {
+                    avanzar(lx);
+                    ret_tok = crear_token(lx, TOK_MAS_MAS);
+                } else {
+                    ret_tok = crear_token(lx, TOK_MAS);
+                }
+            } else if (c == '-') {
+                if (mirar(lx) == '=')
+                {
+                    avanzar(lx);
+                    ret_tok = crear_token(lx, TOK_MENOS_IGUAL);
+                } else if (mirar(lx) == '-') {
+                    avanzar(lx);
+                    ret_tok = crear_token(lx, TOK_MENOS_MENOS);
+                } else {
+                    ret_tok = crear_token(lx, TOK_MENOS);
+                }
+            } else if (c == '*') {
+                if (mirar(lx) == '=')
+                {
+                    avanzar(lx);
+                    ret_tok = crear_token(lx, TOK_POR_IGUAL);
+                } else if (mirar(lx) == '*') {
+                    avanzar(lx);
+                    ret_tok = crear_token(lx, TOK_ELEVADO);
+                } else {
+                    ret_tok = crear_token(lx, TOK_POR);
+                }
+            } else if (c == ':') {
+                if (mirar(lx) == '=')
+                {
+                    avanzar(lx);
+                    ret_tok = crear_token(lx, TOK_DOS_PUNTOS_IGUAL);
+                } else {
+                    ret_tok = crear_token(lx, TOK_DOS_PUNTOS);
+                }
+            } else if (c == '=') {
+                if (mirar(lx) == '=')
+                {
+                    avanzar(lx);
+                    ret_tok = crear_token(lx, TOK_IGUAL_IGUAL);
+                } else {
+                    ret_tok = crear_token(lx, TOK_IGUAL);
+                }
+            } else if (c == '/') {
+                if (mirar(lx) == '=')
+                {
+                    avanzar(lx);
+                    ret_tok = crear_token(lx, TOK_ENTRE_IGUAL);
+                } else {
+                    ret_tok = crear_token(lx, TOK_ENTRE);
+                }
+            } else if (c == '!') {
+                if (mirar(lx) == '=')
+                {
+                    avanzar(lx);
+                    ret_tok = crear_token(lx, TOK_EXCLAMACION_IGUAL);
+                } else {
+                    ret_tok = crear_token(lx, TOK_NOT);
+                }
+            } else if (c == '&') {
+                if (mirar(lx) == '&')
+                {
+                    avanzar(lx);
+                    ret_tok = crear_token(lx, TOK_AND_AND);
+                } else {
+                    ret_tok = crear_token(lx, TOK_AND);
+                }
+            } else if (c == '|') {
+                if (mirar(lx) == '|')
+                {
+                    avanzar(lx);
+                    ret_tok = crear_token(lx, TOK_OR_OR);
+                } else {
+                    ret_tok = crear_token(lx, TOK_OR);
+                }
+            } else if (c == '<') {
+                if (mirar(lx) == '=')
+                {
+                    avanzar(lx);
+                    ret_tok = crear_token(lx, TOK_MENOR_IGUAL);
+                } else if (mirar(lx) == '<') {
+                    avanzar(lx);
+                    ret_tok = crear_token(lx, TOK_SHL);
+                } else {
+                    ret_tok = crear_token(lx, TOK_MENOR);
+                }
+            } else if (c == '>') {
+                if (mirar(lx) == '=')
+                {
+                    avanzar(lx);
+                    ret_tok = crear_token(lx, TOK_MAYOR_IGUAL);
+                } else if (mirar(lx) == '>') {
+                    avanzar(lx);
+                    ret_tok = crear_token(lx, TOK_SHR);
+                } else {
+                    ret_tok = crear_token(lx, TOK_MAYOR);
+                }
+            } else if (c == '"') {
+                while (mirar(lx) != '"')
+                {
+                    if (mirar(lx) == '\0' || mirar(lx) == '\n')
+                    {
+                        DEPURAR("str mal declarado, minusvalido de mierda\n");
+                        lx->actual = lx->inicio + 1;
+                        ret_tok = crear_token(lx, TOK_ERROR);
+                        *flag = 1;
+                        return ret_tok;
+                    }
+
+                    if (mirar(lx) == '\\')
+                    {
+                        avanzar(lx);                                   // la barra
+                        if (mirar(lx) == '\0' || mirar(lx) == '\n')
+                        {
+                            *flag = 1;
+                            DEPURAR("...");
+                            lx->actual = lx->inicio + 1;
+                            return crear_token(lx, TOK_ERROR);
+                        }
+                        avanzar(lx);                                   // lo escapado
+                        continue;
+                    }
+                    avanzar(lx);
+                }
+                avanzar(lx);
+                ret_tok = crear_token(lx, TOK_STR_LITERAL);
+            } else if (c == '\'') {
+                while (mirar(lx) != '\'')
+                {
+                    if (mirar(lx) == '\0' || mirar(lx) == '\n')
+                    {
+                        DEPURAR("char mal declarado, minusvalido de mierda\n");
+                        lx->actual = lx->inicio + 1;
+                        ret_tok = crear_token(lx, TOK_ERROR);
+                        *flag = 1;
+                        return ret_tok;
+                    }
+
+                    if (mirar(lx) == '\\')
+                    {
+                        avanzar(lx);                                   // la barra
+                        if (mirar(lx) == '\0' || mirar(lx) == '\n')
+                        {
+                            *flag = 1;
+                            DEPURAR("...");
+                            lx->actual = lx->inicio + 1;
+                            return crear_token(lx, TOK_ERROR);
+                        }
+                        avanzar(lx);                                   // lo escapado
+                        continue;
+                    }
+                    avanzar(lx);
+                }
+                avanzar(lx);
+                ret_tok = crear_token(lx, TOK_CHAR_LITERAL);
+            }else {
+                ret_tok = crear_token(lx, simbolos[i].tipo);
+            }
+            
             *flag = 1;
 
             if (c == '\n')
@@ -213,10 +389,79 @@ Token analizar_simbolos(Lexer* lx, int* flag)
     *flag = 0;
 }
 
+
+static bool es_digito_base(char c, int base)
+{
+    unsigned char u = (unsigned char)c;
+    if (c == '_')    return true;
+    if (base == 2)   return c == '0' || c == '1';
+    if (base == 16)  return isxdigit(u);
+    return isdigit(u);
+}
+
+// Se llama con lx->inicio ya puesto y mirar() sobre el primer dígito.
+static Token leer_numero(Lexer *lx)
+{
+    TokenKind tipo = TOK_INT_LITERAL;
+
+    if (mirar(lx) == '0' && (mirar_siguiente(lx) == 'x' || mirar_siguiente(lx) == 'b'))
+    {
+        // ---- HEXADECIMAL o BINARIO ----
+        int base = (mirar_siguiente(lx) == 'x') ? 16 : 2;
+        tipo     = (base == 16) ? TOK_HEX_LITERAL : TOK_BIN_LITERAL;
+        avanzar(lx);                                   // '0'
+        avanzar(lx);                                   // 'x' o 'b'
+
+        bool hay_digitos = false;
+        while (es_digito_base(mirar(lx), base))
+        {
+            if (mirar(lx) != '_')
+                hay_digitos = true;
+            avanzar(lx);
+        }
+
+        if (!hay_digitos)                              // "0x", "0b", "0x__"
+        {
+            lx->actual = lx->inicio + 2;               // lexema = solo "0x" / "0b"
+            DEPURAR("Linea %d: '%.2s' sin digitos detras\n", lx->linea, lx->inicio);
+            return crear_token(lx, TOK_ERROR);
+        }
+    }
+    else
+    {
+        // ---- ENTERO o DECIMAL ----
+        while (es_digito_base(mirar(lx), 10))
+            avanzar(lx);
+
+        // Solo es decimal si detrás del '.' hay un dígito: "1." NO lo es
+        if (mirar(lx) == '.' && isdigit((unsigned char)mirar_siguiente(lx)))
+        {
+            tipo = TOK_DECIMAL_LITERAL;
+            avanzar(lx);                               // '.'
+            while (isdigit((unsigned char)mirar(lx)))
+                avanzar(lx);
+        }
+    }
+
+    // Número pegado a letras o dígitos que no tocan: 0b102, 0xFG, 12abc
+    if (isalnum((unsigned char)mirar(lx)) || mirar(lx) == '_')
+    {
+        while (isalnum((unsigned char)mirar(lx)) || mirar(lx) == '_')
+            avanzar(lx);
+        DEPURAR("Linea %d: numero mal escrito '%.*s'\n",
+                lx->linea, (int)(lx->actual - lx->inicio), lx->inicio);
+        return crear_token(lx, TOK_ERROR);
+    }
+
+    return crear_token(lx, tipo);
+}
+
 Token siguiente_token(Lexer* lx)
 {
     Token ret_tok;
 
+    const char *apertura = lx->actual;
+    int linea_apertura = lx->linea;
     while(true)
     {
         // 1) PRIMERO SALTO LOS ESPACIOS PARA IR AL INICIO DEL TOKEN
@@ -231,7 +476,10 @@ Token siguiente_token(Lexer* lx)
         analizar_comentarios(lx, &flag_coments);
         if (flag_coments == 0)
         {
-            printf("Te has dejado un comentario sin cerrar puto subnormal de los cojones\n");
+            DEPURAR("Te has dejado un comentario sin cerrar puto subnormal de los cojones\n");
+            lx->inicio = apertura;
+            lx->actual = apertura + 4;          // lexema = "HH88"
+            lx->linea  = linea_apertura;
             ret_tok = crear_token(lx, TOK_ERROR);
             return ret_tok;
         } else if (flag_coments == 1) {
@@ -284,61 +532,8 @@ Token siguiente_token(Lexer* lx)
 
     int flag_tok = 3;
 
-    if (isdigit(c))
-    {
-        // Binario
-        if (c == '0' && mirar_siguiente(lx) == 'b')
-        {
-            avanzar(lx);
-            avanzar(lx);
-            flag_tok = 0;
-        }
-
-        // Hexadecimal
-        if (c == '0' && mirar_siguiente(lx) == 'x')
-        {
-            avanzar(lx);
-            avanzar(lx);
-            flag_tok = 1;
-        }
-
-        while(isdigit(mirar(lx)) || mirar(lx) == '_' || 
-            (flag_tok == 1 && (mirar(lx) == 'A' || mirar(lx) == 'B' ||mirar(lx) == 'C' || mirar(lx) == 'D' || mirar(lx) == 'E' || mirar(lx) == 'F' ||
-            mirar(lx) == 'a' || mirar(lx) == 'b' ||mirar(lx) == 'c' || mirar(lx) == 'd' || mirar(lx) == 'e' || mirar(lx) == 'f' ) ) 
-        )
-        {
-            avanzar(lx);
-        }
-
-        // decimal
-        if (mirar(lx) == '.')
-        {
-            flag_tok = 2;
-            // Avanzo los decimales
-            avanzar(lx);
-            while(isdigit(mirar(lx)))
-            {
-                avanzar(lx);
-            }
-        } else {
-            // entero
-            if (flag_tok != 0 && flag_tok != 1)
-                flag_tok = 3;
-        }
-
-        if (flag_tok == 0)
-        {
-            ret_tok = crear_token(lx, TOK_BIN);
-        } else if (flag_tok == 1) {
-            ret_tok = crear_token(lx, TOK_HEX);
-        } else if (flag_tok == 2) {
-            ret_tok = crear_token(lx, TOK_DECIMAL);
-        } else if (flag_tok == 3) {
-            ret_tok = crear_token(lx, TOK_INT);
-        }
-         
-        return ret_tok;
-    }
+    if (isdigit((unsigned char)c))
+        return leer_numero(lx);
 
     // RAMA DE SIMBOLOS
     //avanzar(lx);
@@ -349,84 +544,50 @@ Token siguiente_token(Lexer* lx)
     {
         avanzar(lx);
         ret_tok = crear_token(lx, TOK_ERROR);
+        DEPURAR("Simbolo desconocido, gilipollas de los putos cojones chupapollas: %c\nEn la linea %i\n", c, lx->linea);
     }
     
     return ret_tok;
 }
 
-char* nombre_token(TokenKind tipo)
+#define COMO_TEXTO(nombre) #nombre,
+static const char *const NOMBRES_TOKENS[] = {
+    LISTA_TOKENS(COMO_TEXTO)
+};
+#undef COMO_TEXTO
+
+#define N_TOKENS (sizeof(NOMBRES_TOKENS) / sizeof(NOMBRES_TOKENS[0]))
+
+const char *nombre_token(TokenKind tipo)
 {
-    if (tipo == TOK_IDENTIFIER)
-    {
-        return "TOK_IDENTIFIER";
-    } else if (tipo == CONSTANT) {
-        return "CONSTANT";
-    } else if (tipo == TOK_IF) {
-        return "TOK_IF";
-    } else if (tipo == TOK_WHILE) {
-        return "TOK_WHILE";
-    }else if (tipo == TOK_U4) {
-        return "TOK_U4";
-    }else if (tipo == TOK_U8) {
-        return "TOK_U8";
-    }else if (tipo == TOK_OPEN_PARENTHESIS) {
-        return "TOK_OPEN_PARENTHESIS";
-    } else if (tipo == TOK_CLOSE_PARENTHESIS) {
-        return "TOK_CLOSE_PARENTHESIS";
-    } else if (tipo == TOK_OPEN_BRACE) {
-        return "TOK_OPEN_BRACE";
-    } else if (tipo == TOK_CLOSE_BRACE) {
-        return "TOK_CLOSE_BRACE";
-    } else if (tipo == TOK_EOF) {
-        return "TOK_EOF";
-    } else if (tipo == TOK_DEBUG) {
-        return "TOK_DEBUG";
-    } else if (tipo == TOK_RET) {
-        return "TOK_RET";
-    } else if (tipo == TOK_HEX) {
-        return "TOK_HEX";
-    } else if (tipo == TOK_BIN) {
-        return "TOK_BIN";
-    } else if (tipo == TOK_INT) {
-        return "TOK_INT";
-    } else if (tipo == TOK_DECIMAL) {
-        return "TOK_DECIMAL";
-    } else if (tipo == TOK_RET) {
-        return "TOK_RET";
-    } else if (tipo == TOK_NEWLINE) {
-        return "TOK_NEWLINE";
-    } else {
-        return "TOK_ERROR";
-    }
+    if ((size_t)tipo >= N_TOKENS)
+        return "TOK_???";
+    return NOMBRES_TOKENS[tipo];
 }
 
-int lexer_main(char* archivo_jaen_text)
+static void imprimir_token(Token t)
 {
-    // Guardo en buffer el contenido de .jaen
-    char* buffer = leer_archivo_completo(archivo_jaen_text);
+    if (t.tipo == TOK_NEWLINE)
+        printf("%d %s \"\\n\"\n", t.linea, nombre_token(t.tipo));
+    else
+        printf("%d %s \"%.*s\"\n", t.linea, nombre_token(t.tipo), t.longitud, t.inicio);
+}
 
-    // Inicializo el lexer
+int lexer_main(char *archivo_jaen_text)
+{
+    char *buffer = leer_archivo_completo(archivo_jaen_text);
+    if (buffer == NULL)
+        return 1;
+
     Lexer lx;
     lexer_init(&lx, buffer);
 
-    // Array de tokens para el parsing tree
     Token t;
     do {
-        // Leo token
         t = siguiente_token(&lx);
-
-        // Printeo de momento, habria que hacer realloc y guardar en un array
-            if (t.tipo == TOK_NEWLINE)
-            {
-                printf("%3d  %-14s  \"SALTO\"\n", t.linea, nombre_token(t.tipo));
-            } else if (t.tipo == TOK_ERROR) {
-                printf("%3d  TOK_ERROR  caracter inesperado (codigo %d)\n", t.linea, (unsigned char)t.inicio[0]);
-            } else {
-                printf("%3d  %-14s  \"%.*s\"\n", t.linea, nombre_token(t.tipo), t.longitud, t.inicio);
-            }
+        imprimir_token(t);
     } while (t.tipo != TOK_EOF && t.tipo != TOK_ERROR);
-    
 
     free(buffer);
-    return 0;
+    return (t.tipo == TOK_ERROR) ? 1 : 0;
 }

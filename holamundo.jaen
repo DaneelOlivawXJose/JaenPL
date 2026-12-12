@@ -4,8 +4,8 @@ HH88
     COoikdsjfs
 88HH
 
-u4 main()
-{
+u4 main():
     HH print("Los muertos de tus muertos payaso")
-    ret 1 
-}
+    ret 1
+
+    end

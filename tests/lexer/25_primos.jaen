@@ -1,0 +1,24 @@
+bool es_primo(u32 n):
+    if n < 2:
+        ret false
+    end
+    for u32 d from 2 to n - 1:
+        if d * d > n:
+            break
+        end
+        if n % d == 0:
+            ret false
+        end
+    end
+    ret true
+end
+
+void imprimir_primos(u32 limite):
+    for u32 n from 2 to limite:
+        if !es_primo(n):
+            continue
+        end
+        out("{n} ")
+    end
+    out("\n")
+end
