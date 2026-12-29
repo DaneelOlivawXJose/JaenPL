@@ -1,0 +1,9 @@
+i32 main():
+    f32[,] a
+    redim(a, [2, 0])
+    b := a
+    f32[,] c = [[1]]
+    c = a
+    out(len(b), len(b, 1), len(c), len(c, 1))
+    ret 0
+end

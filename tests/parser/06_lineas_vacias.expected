@@ -1,0 +1,7 @@
+PROGRAMA
+  IMPORT "a"
+  DECL_VAR u8 x
+  FUNCION void f
+    cuerpo: BLOQUE
+      RET
+      RET

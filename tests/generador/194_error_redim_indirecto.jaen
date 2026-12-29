@@ -1,0 +1,12 @@
+void h(*f32[] a):
+    a = [1]
+end
+void f(*f32[] a, *f32 x):
+    h(a)
+    x = 2
+end
+i32 main():
+    f32[] v = [1]
+    f(v, v[0])
+    ret 0
+end

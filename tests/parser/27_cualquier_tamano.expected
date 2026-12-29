@@ -1,0 +1,6 @@
+PROGRAMA
+  FUNCION void f
+    PARAMETRO u8[] a
+    PARAMETRO *f32[,] b
+    PARAMETRO str[,,] c
+    cuerpo: BLOQUE

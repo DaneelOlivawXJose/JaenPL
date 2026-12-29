@@ -1,0 +1,13 @@
+struct P:
+    u8 x
+end
+struct Q:
+    u8 x
+end
+void f(struct P p):
+    p.x = 3
+end
+i32 main():
+    out(1)
+    ret 0
+end

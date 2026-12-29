@@ -1,0 +1,9 @@
+void f():
+    while a < 10:
+        a++
+        if a == 5:
+            continue
+        end
+        break
+    end
+end

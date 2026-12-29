@@ -1,0 +1,7 @@
+u8 a_u8(u8 x):
+    ret x
+end
+i32 main():
+    out(1)
+    ret 0
+end

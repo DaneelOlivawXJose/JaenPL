@@ -1,0 +1,8 @@
+u8 f():
+    ret 3
+end
+i32 main():
+    const u8 N = f()
+    f32[N] v
+    ret 0
+end

@@ -1,0 +1,39 @@
+u16 g = inf
+i8 h = -inf
+u8 tope():
+    ret inf
+end
+i16 eco(u8 a, i16 b):
+    ret b
+end
+i32 main():
+    out("{g} {h} {tope()} {eco(1, inf)} {eco(1, -inf)}\n")
+    u8 x = 7
+    x = inf
+    out(x == inf, " ", x < inf, " ", -inf == x, "\n")
+    x = inf - 1
+    out(x, " ", inf - x, " ", inf - x < 3, "\n")
+    i8 y = - -inf
+    out(y, " ", -(-inf) == y, "\n")
+    u32 n = 0
+    for u8 i from -inf to inf:
+        n++
+    end
+    for i from x to inf:
+        n++
+    end
+    out(n, "\n")
+    u64 minimo = inf
+    for u64 k from 5 to 9:
+        if k < minimo:
+            minimo = k
+        end
+    end
+    f32 mejor = -inf
+    if 2.5 > mejor && mejor == -inf:
+        mejor = 2.5
+    end
+    bool b = minimo != inf
+    out("{minimo} {mejor} {b}")
+    ret 0
+end

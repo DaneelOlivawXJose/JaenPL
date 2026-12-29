@@ -1,0 +1,4 @@
+void f():
+end
+export f
+u8 x

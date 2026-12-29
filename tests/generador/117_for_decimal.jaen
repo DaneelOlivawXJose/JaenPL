@@ -1,0 +1,5 @@
+i32 main():
+    for i from 0 to 1.5:
+    end
+    ret 0
+end

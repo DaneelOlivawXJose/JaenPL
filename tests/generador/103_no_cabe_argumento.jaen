@@ -1,0 +1,6 @@
+void f(i8 x):
+end
+i32 main():
+    f(128)
+    ret 0
+end

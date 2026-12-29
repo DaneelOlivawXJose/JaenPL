@@ -1,0 +1,11 @@
+PROGRAMA
+  FUNCION void f
+    cuerpo: BLOQUE
+      RET
+      RET
+        valor: LITERAL entero 0
+      RET
+        valor: BINARIO +
+          izquierda: VARIABLE a
+          derecha: LLAMADA g
+            VARIABLE b

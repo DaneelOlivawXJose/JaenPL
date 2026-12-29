@@ -1,0 +1,12 @@
+u8 f():
+    while true:
+        if true:
+            break
+        end
+        ret 1
+    end
+end
+i32 main():
+    out(f())
+    ret 0
+end

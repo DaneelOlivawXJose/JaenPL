@@ -1,0 +1,6 @@
+i32 main():
+    f32 x
+    if x:
+    end
+    ret 0
+end

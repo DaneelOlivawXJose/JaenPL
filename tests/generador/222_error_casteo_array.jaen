@@ -1,0 +1,5 @@
+i32 main():
+    f32[2] v
+    out(a_i32(v))
+    ret 0
+end

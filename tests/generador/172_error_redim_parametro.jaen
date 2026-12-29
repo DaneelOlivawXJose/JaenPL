@@ -1,0 +1,7 @@
+void f(f32[] v):
+    redim(v, [4])
+end
+i32 main():
+    out(1)
+    ret 0
+end

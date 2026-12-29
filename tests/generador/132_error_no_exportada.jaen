@@ -1,0 +1,5 @@
+import "modulos/sub/base"
+i32 main():
+    ayuda(1)
+    ret 0
+end

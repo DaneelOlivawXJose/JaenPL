@@ -1,0 +1,20 @@
+PROGRAMA
+  DECL_VAR const u8 N
+    valor: LITERAL entero 3
+  DECL_VAR const ? PI
+    valor: LITERAL decimal 3.14
+  DECL_VAR f32[N, 2] a
+  STRUCT P
+    MIEMBRO f32[N] x
+    MIEMBRO f32[N] y
+  FUNCION f32[(N + 1)] f
+    PARAMETRO *f32[(2 * N), 4] m
+    cuerpo: BLOQUE
+      DECL_VAR const u8 K
+        valor: LITERAL entero 1
+      DECL_VAR u8[,] v
+      LLAMADA redim
+        VARIABLE v
+        LISTA
+          VARIABLE K
+          LITERAL entero 2

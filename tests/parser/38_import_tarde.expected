@@ -1,0 +1,1 @@
+ERROR linea 3: se esperaba una declaracion o una funcion y se encontro TOK_IMPORT "import"

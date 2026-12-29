@@ -1,0 +1,4 @@
+void f():
+    for i from 1:
+    end
+end

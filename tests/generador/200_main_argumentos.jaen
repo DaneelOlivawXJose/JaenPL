@@ -1,0 +1,9 @@
+void f(str[] v):
+    out(len(v))
+end
+i32 main(i32 argc, str[] argv):
+    f(argv)
+    out(argc, len(argv))
+    copia := argv
+    ret len(copia)
+end

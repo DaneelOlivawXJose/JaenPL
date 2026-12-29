@@ -1,0 +1,23 @@
+struct P:
+    str nombre
+end
+i32 entero(str s):
+    i32 n
+    i32 signo = 1
+    for i from 0 to len(s) - 1:
+        if s[i] == '-':
+            signo = -1
+        else:
+            n = n * 10 + (s[i] - '0')
+        end
+    end
+    ret n * signo
+end
+i32 main(i32 argc, str[] argv):
+    struct P p = {"jaen"}
+    str[2] v = ["uno", "dos"]
+    out(entero("25") + 1, " ", entero("-130"), " ", p.nombre[0], v[1][2], len(v[0]), len(""), len("ñ"), len(v), " {p.nombre[3]} ")
+    char c = argv[0][0]
+    out(a_char(p.nombre[0] - 32), c == argv[0][0])
+    ret 0
+end

@@ -1,0 +1,5 @@
+struct P:
+    u8[] a
+end
+void f():
+end

@@ -1,0 +1,12 @@
+u32 veces = 0
+u32 tope():
+    veces++
+    ret 4
+end
+i32 main():
+    for i from 1 to tope():
+        out(i)
+    end
+    out(" {veces}")
+    ret 0
+end

@@ -1,0 +1,6 @@
+void nada():
+end
+u8 uno(i64 a):
+end
+bool tres(u8 a, f32 b, str c):
+end

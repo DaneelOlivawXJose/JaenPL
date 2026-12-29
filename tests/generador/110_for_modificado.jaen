@@ -1,0 +1,6 @@
+i32 main():
+    for i from 0 to 3:
+        i++
+    end
+    ret 0
+end

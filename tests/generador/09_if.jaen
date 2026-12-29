@@ -1,0 +1,17 @@
+void signo(i32 x):
+    if x > 0:
+        out("+")
+    elsif x < 0:
+        out("-")
+    elsif x == 0:
+        out("0")
+    else:
+        out("?")
+    end
+end
+i32 main():
+    signo(5)
+    signo(-5)
+    signo(0)
+    ret 0
+end

@@ -1,0 +1,14 @@
+i32 main():
+    for i from 1 to 3:
+        for j from i to 3:
+            if j == 2:
+                continue
+            end
+            out("{i}{j} ")
+        end
+    end
+    for i from 3 to 1:
+        out("nunca")
+    end
+    ret 0
+end

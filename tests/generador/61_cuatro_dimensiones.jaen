@@ -1,0 +1,33 @@
+i32 main():
+    u32[2, 3, 4, 5] t
+    for i from 0 to len(t) - 1:
+        for j from 0 to len(t, 1) - 1:
+            for k from 0 to len(t, 2) - 1:
+                for l from 0 to len(t, 3) - 1:
+                    t[i, j, k, l] = i * 1000 + j * 100 + k * 10 + l
+                end
+            end
+        end
+    end
+    u32 mal = 0
+    for i from 0 to 1:
+        for j from 0 to 2:
+            for k from 0 to 3:
+                for l from 0 to 4:
+                    if t[i, j, k, l] != i * 1000 + j * 100 + k * 10 + l:
+                        mal++
+                    end
+                end
+            end
+        end
+    end
+    out(mal, " ", t[1, 2, 3, 4], " ", t[0, 2, 0, 1], "\n")
+    copia := t
+    copia[0, 0, 0, 0] = 9
+    str[2, 2] s = [["a", "b"], ["c", "d"]]
+    str[2, 1] v
+    u8[1, 2] lim = [[inf, -inf]]
+    u8[2, 2, 2] cubo = [[[1, 2], [3, 4]], [[5, 6], [7, 8]]]
+    out(t[0, 0, 0, 0], copia[0, 0, 0, 0], s[1, 0], "[", v[1, 0], "]", lim[0, 0], " ", lim[0, 1], " ", cubo[1, 0, 1], cubo[0, 1, 0])
+    ret 0
+end

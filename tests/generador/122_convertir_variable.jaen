@@ -1,0 +1,9 @@
+i32 main():
+    f32 x = 3.7
+    u8 y = x
+    i32 z = 300
+    u8 w = z
+    x = y
+    out(y, " ", w, " ", x)
+    ret 0
+end

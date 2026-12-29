@@ -1,0 +1,4 @@
+i32 main():
+    out("a {b")
+    ret 0
+end

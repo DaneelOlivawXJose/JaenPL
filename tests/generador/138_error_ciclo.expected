@@ -1,0 +1,2 @@
+ERROR linea 1 de ciclo_b: import circular: "ciclo_a" ya esta importando a este fichero
+[codigo 1]

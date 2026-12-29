@@ -1,0 +1,23 @@
+PROGRAMA
+  FUNCION u64 factorial
+    PARAMETRO u32 num
+    cuerpo: BLOQUE
+      DECL_VAR u64 resultado
+        valor: LITERAL entero 1
+      FOR u32 i
+        desde: LITERAL entero 1
+        hasta: VARIABLE num
+        cuerpo: BLOQUE
+          ASIGNACION resultado *=
+            valor: VARIABLE i
+      RET
+        valor: VARIABLE resultado
+  FUNCION i32 main
+    cuerpo: BLOQUE
+      DECL_VAR u64 f
+        valor: LLAMADA factorial
+          LITERAL entero 5
+      LLAMADA out
+        LITERAL str "5! = {f}\n"
+      RET
+        valor: LITERAL entero 0

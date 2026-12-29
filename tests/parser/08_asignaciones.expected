@@ -1,0 +1,15 @@
+PROGRAMA
+  FUNCION void f
+    cuerpo: BLOQUE
+      ASIGNACION a =
+        valor: LITERAL entero 1
+      ASIGNACION a +=
+        valor: LITERAL entero 2
+      ASIGNACION a -=
+        valor: LITERAL entero 3
+      ASIGNACION a *=
+        valor: LITERAL entero 4
+      ASIGNACION a /=
+        valor: LITERAL entero 5
+      INCREMENTO a ++
+      INCREMENTO a --

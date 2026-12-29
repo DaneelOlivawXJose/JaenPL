@@ -1,0 +1,17 @@
+PROGRAMA
+  FUNCION void f
+    cuerpo: BLOQUE
+      IF
+        condicion: VARIABLE a
+        entonces: BLOQUE
+        si_no: IF
+          condicion: VARIABLE b
+          entonces: BLOQUE
+          si_no: BLOQUE
+      WHILE
+        condicion: VARIABLE a
+        cuerpo: BLOQUE
+      FOR ? i
+        desde: LITERAL entero 0
+        hasta: LITERAL entero 1
+        cuerpo: BLOQUE

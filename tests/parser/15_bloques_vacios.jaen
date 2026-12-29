@@ -1,0 +1,11 @@
+void f():
+    if a:
+    elsif b:
+    else:
+    end
+    while a:
+    end
+    for i from 0 to 1:
+
+    end
+end

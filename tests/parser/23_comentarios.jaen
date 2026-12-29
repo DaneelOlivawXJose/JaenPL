@@ -1,0 +1,7 @@
+// uno
+import "a" // dos
+HH la hora
+void f(): /* tres */
+    // cuatro
+    x = 1 + /* cinco */ 2 HH seis
+end // siete

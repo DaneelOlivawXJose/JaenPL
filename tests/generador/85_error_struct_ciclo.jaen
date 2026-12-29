@@ -1,0 +1,10 @@
+struct A:
+    struct B b
+end
+struct B:
+    struct A[2] a
+end
+i32 main():
+    out(1)
+    ret 0
+end

@@ -1,0 +1,11 @@
+const u8 N = 3
+const PI := 3.14
+f32[N, 2] a
+struct P:
+    f32[N] x, y
+end
+f32[N + 1] f(*f32[2 * N, 0x4] m):
+    const u8 K = 1
+    u8[,] v
+    redim(v, [K, 2])
+end

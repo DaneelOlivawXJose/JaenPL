@@ -1,0 +1,12 @@
+void f():
+    while a:
+        for i from 0 to 3:
+            if b:
+                ret i
+            end
+            x = 1
+        end
+        y = 2
+    end
+    z = 3
+end

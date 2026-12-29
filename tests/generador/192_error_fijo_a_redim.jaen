@@ -1,0 +1,9 @@
+void f(*f32[] a, f32[] b):
+    redim(a, [9])
+    out(b[0])
+end
+i32 main():
+    f32[2] v
+    f(v, [1])
+    ret 0
+end

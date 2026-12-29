@@ -1,0 +1,2 @@
+ERROR linea 1: main tiene que ser i32 main() o i32 main(i32 argc, str[] argv)
+[codigo 1]

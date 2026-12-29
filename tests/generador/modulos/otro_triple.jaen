@@ -1,0 +1,4 @@
+u32 triple(u32 x):
+    ret x
+end
+export triple

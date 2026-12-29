@@ -1,0 +1,6 @@
+void f():
+    nada()
+    mover(1, v + 2, "x")
+    f(g(x))
+    y := h() + k(1)
+end

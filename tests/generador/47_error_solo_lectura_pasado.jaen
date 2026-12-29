@@ -1,0 +1,10 @@
+void g(*u8 x):
+    x = 3
+end
+void f(u8[2] v):
+    g(v[0])
+end
+i32 main():
+    f([1, 2])
+    ret 0
+end

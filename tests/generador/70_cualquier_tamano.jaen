@@ -1,0 +1,75 @@
+void por(f64[,] a, f64[,] b, *f64[,] c):
+    for i from 0 to len(c) - 1:
+        for j from 0 to len(c, 1) - 1:
+            c[i, j] = 0
+            for k from 0 to len(b) - 1:
+                c[i, j] += a[i, k] * b[k, j]
+            end
+        end
+    end
+end
+f64 suma(f64[] v):
+    f64 s
+    for i from 0 to len(v) - 1:
+        s += v[i]
+    end
+    ret s
+end
+f64 media(f64[] v):
+    ret suma(v) / len(v)
+end
+void poner(*f64[] v, f64 x):
+    for i from 0 to len(v) - 1:
+        cambiar(v[i], x)
+    end
+end
+void cambiar(*f64 a, f64 x):
+    a = x
+end
+f64 de_fijo(f64[3] v):
+    ret suma(v)
+end
+f64[2] par():
+    ret [10, 20]
+end
+void mostrar(f64[,] m):
+    for i from 0 to len(m) - 1:
+        for j from 0 to len(m, 1) - 1:
+            out("{m[i, j]} ")
+        end
+        out("| ")
+    end
+    out("\n")
+end
+i32 total(u8[,,] t):
+    s := 0
+    for i from 0 to len(t) - 1:
+        for j from 0 to len(t, 1) - 1:
+            for k from 0 to len(t, 2) - 1:
+                s = s * 10 + t[i, j, k]
+            end
+        end
+    end
+    ret s
+end
+str ultimo(str[] v):
+    ret v[len(v) - 1]
+end
+f64[4] g
+i32 main():
+    f64[2, 3] a = [[1, 2, 3], [4, 5, 6]]
+    f64[3, 2] b = [[1, 4], [2, 5], [3, 6]]
+    f64[2, 2] ab
+    f64[3, 3] ba
+    por(a, b, ab)
+    por(b, a, ba)
+    mostrar(ab)
+    mostrar(ba)
+    mostrar([[1.5, inf], [-inf, 2]])
+    f64[3] v = [1, 2, 6]
+    out(suma(v), " ", media(v), " ", de_fijo(v), " ", suma([1, 2, 3, 4, 5]), " ", suma(par()), "\n")
+    poner(g, 2.5)
+    poner(v, 1)
+    out(suma(g), " ", suma(v), " ", total([[[1, 2]], [[3, 4]], [[5, 6]]]), " ", ultimo(["a", "b", "c"]))
+    ret 0
+end

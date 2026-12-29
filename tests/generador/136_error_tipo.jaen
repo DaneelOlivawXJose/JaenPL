@@ -1,0 +1,5 @@
+import "modulos/error_tipo"
+i32 main():
+    out(1)
+    ret 0
+end

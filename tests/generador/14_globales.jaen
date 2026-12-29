@@ -1,0 +1,16 @@
+u8 a = 3
+b := doble(a) + 1
+str s
+str t = "hola"
+u := "adios"
+u32 c
+c2 := 'z'
+u32 doble(u32 x):
+    ret x * 2
+end
+i32 main():
+    c = b
+    c += a
+    out("{a} {b} [{s}] {t} {u} {c} {c2}")
+    ret 0
+end

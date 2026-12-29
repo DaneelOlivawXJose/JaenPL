@@ -1,0 +1,44 @@
+PROGRAMA
+  FUNCION void f
+    cuerpo: BLOQUE
+      IF
+        condicion: VARIABLE a
+        entonces: BLOQUE
+          ASIGNACION x =
+            valor: LITERAL entero 1
+      IF
+        condicion: VARIABLE a
+        entonces: BLOQUE
+          ASIGNACION x =
+            valor: LITERAL entero 1
+        si_no: BLOQUE
+          ASIGNACION x =
+            valor: LITERAL entero 2
+      IF
+        condicion: VARIABLE a
+        entonces: BLOQUE
+          ASIGNACION x =
+            valor: LITERAL entero 1
+        si_no: IF
+          condicion: VARIABLE b
+          entonces: BLOQUE
+            ASIGNACION x =
+              valor: LITERAL entero 2
+          si_no: IF
+            condicion: VARIABLE c
+            entonces: BLOQUE
+              ASIGNACION x =
+                valor: LITERAL entero 3
+      IF
+        condicion: VARIABLE a
+        entonces: BLOQUE
+          ASIGNACION x =
+            valor: LITERAL entero 1
+        si_no: IF
+          condicion: VARIABLE b
+          entonces: BLOQUE
+            ASIGNACION x =
+              valor: LITERAL entero 2
+          si_no: BLOQUE
+            ASIGNACION x =
+              valor: LITERAL entero 3

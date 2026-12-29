@@ -1,0 +1,6 @@
+void f(u8 a, u8 b):
+end
+i32 main():
+    f(3)
+    ret 0
+end

@@ -1,0 +1,6 @@
+const f32 N = 3
+f32[N] v
+i32 main():
+    out(1)
+    ret 0
+end

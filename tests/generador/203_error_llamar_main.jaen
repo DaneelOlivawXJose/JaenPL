@@ -1,0 +1,7 @@
+void f():
+    main()
+end
+i32 main():
+    f()
+    ret 0
+end

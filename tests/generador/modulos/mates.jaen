@@ -1,0 +1,27 @@
+import "sub/base"
+
+struct Punto:
+    f32 x, y
+end
+u32 llamadas
+u32 inicial = triple(5)
+
+u32 ayuda(u32 x):
+    llamadas++
+    ret x + inicial
+end
+u32 sumar(u32 a, u32 b):
+    ret ayuda(a + b)
+end
+u32 cuantas():
+    ret llamadas
+end
+struct Punto crear(f32 x):
+    ret {x, x * 2}
+end
+i32 main():
+    out("no se ve")
+    ret 0
+end
+
+export sumar, cuantas, crear, Punto

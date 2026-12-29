@@ -1,0 +1,6 @@
+i32 main():
+    u8[3] a
+    u8[3] b
+    bool c = a == b
+    ret 0
+end

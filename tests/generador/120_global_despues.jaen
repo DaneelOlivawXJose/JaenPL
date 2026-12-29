@@ -1,0 +1,6 @@
+u8 a = b
+u8 b = 3
+i32 main():
+    out(a)
+    ret 0
+end

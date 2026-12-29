@@ -1,0 +1,4 @@
+struct P:
+end
+void f():
+end

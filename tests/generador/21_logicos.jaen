@@ -1,0 +1,10 @@
+bool f(bool x):
+    out("f")
+    ret x
+end
+i32 main():
+    out(f(false) && f(true), f(true) || f(false), !true, !0)
+    ok := 3 > 2
+    out(ok)
+    ret 0
+end

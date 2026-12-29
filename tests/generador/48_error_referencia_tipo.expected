@@ -1,0 +1,2 @@
+ERROR linea 6: a es un u8, y f lo modifica como un u32: tienen que ser del mismo tipo
+[codigo 1]

@@ -1,0 +1,5 @@
+i32 main():
+    u8[3] a
+    u8[4] b = a
+    ret 0
+end

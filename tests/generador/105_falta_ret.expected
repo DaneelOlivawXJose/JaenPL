@@ -1,0 +1,2 @@
+ERROR linea 1: f puede acabar sin un ret, y tiene que devolver un u8
+[codigo 1]

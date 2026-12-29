@@ -1,0 +1,57 @@
+f32[] historia = [1, 2]
+void escalar(*f32[,] m, f32 k):
+    for i from 0 to len(m) - 1:
+        for j from 0 to len(m, 1) - 1:
+            m[i, j] *= k
+        end
+    end
+end
+void agregar(*f32[] v, f32 x):
+    redim(v, [len(v) + 1])
+    v[len(v) - 1] = x
+end
+void agregar_dos(*f32[] v, f32 x):
+    agregar(v, x)
+    agregar(v, v[0])
+end
+void vaciar(*f32[] v):
+    v = [7]
+end
+void copiar(f32[] a, *f32[] b):
+    b = a
+    b[0] = 50
+end
+void ver(f32[] v):
+    for i from 0 to len(v) - 1:
+        out(v[i], " ")
+    end
+    out("\n")
+end
+i32 main():
+    f32[2, 2] fija = [[1, 2], [3, 4]]
+    f32[,] libre = fija
+    escalar(fija, 2)
+    escalar(libre, 10)
+    out(fija[1, 1], " ", libre[1, 1], "\n")
+    libre = [[1, 2, 3]]
+    out(len(libre), len(libre, 1), "\n")
+    f32[] v
+    agregar(v, 3)
+    agregar_dos(v, 4)
+    ver(v)
+    w := v
+    w[0] = 9
+    ver(v)
+    copiar(v, w)
+    ver(w)
+    v = v
+    ver(v)
+    vaciar(v)
+    ver(v)
+    agregar(historia, len(historia))
+    ver(historia)
+    f32[] nada
+    v = nada
+    out(len(v))
+    ret 0
+end

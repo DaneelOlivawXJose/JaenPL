@@ -1,0 +1,5 @@
+i32 main():
+    str s = "hola"
+    s[0] = 'a'
+    ret 0
+end

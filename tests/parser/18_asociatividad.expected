@@ -1,0 +1,33 @@
+PROGRAMA
+  FUNCION void f
+    cuerpo: BLOQUE
+      ASIGNACION x =
+        valor: BINARIO -
+          izquierda: BINARIO -
+            izquierda: VARIABLE a
+            derecha: VARIABLE b
+          derecha: VARIABLE c
+      ASIGNACION x =
+        valor: BINARIO /
+          izquierda: BINARIO /
+            izquierda: VARIABLE a
+            derecha: VARIABLE b
+          derecha: VARIABLE c
+      ASIGNACION x =
+        valor: BINARIO **
+          izquierda: LITERAL entero 2
+          derecha: BINARIO **
+            izquierda: LITERAL entero 3
+            derecha: LITERAL entero 2
+      ASIGNACION x =
+        valor: BINARIO &&
+          izquierda: BINARIO &&
+            izquierda: VARIABLE a
+            derecha: VARIABLE b
+          derecha: VARIABLE c
+      ASIGNACION x =
+        valor: BINARIO >>
+          izquierda: BINARIO <<
+            izquierda: VARIABLE a
+            derecha: VARIABLE b
+          derecha: VARIABLE c

@@ -1,0 +1,9 @@
+void h(u8[2] v):
+end
+void f(u8[] v):
+    h(v)
+end
+i32 main():
+    out(1)
+    ret 0
+end

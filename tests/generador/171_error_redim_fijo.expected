@@ -1,0 +1,2 @@
+ERROR linea 3: v es un f32[3], que no puede cambiar de tamano: declaralo como f32[]
+[codigo 1]

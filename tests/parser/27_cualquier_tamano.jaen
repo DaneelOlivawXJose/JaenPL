@@ -1,0 +1,2 @@
+void f(u8[] a, *f32[,] b, str[,,] c):
+end

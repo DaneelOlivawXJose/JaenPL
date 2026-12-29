@@ -1,0 +1,9 @@
+i32 main():
+    n := 5
+    out("{{{n}}} 100% %d \"x\" \\ \t| ñ € \0")
+    out()
+    out("")
+    out("a", 'b', 3, 1.5, true, '\n')
+    out("{n}{n}{n + 1}")
+    ret 0
+end

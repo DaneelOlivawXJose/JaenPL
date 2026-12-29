@@ -1,0 +1,75 @@
+struct P:
+    f32 x
+    str s
+end
+struct P[] ps
+u32[] cubo
+f32 suma(f32[,] m):
+    f32 t
+    for i from 0 to len(m) - 1:
+        for j from 0 to len(m, 1) - 1:
+            t += m[i, j]
+        end
+    end
+    ret t
+end
+void ver(f32[,] m):
+    for i from 0 to len(m) - 1:
+        for j from 0 to len(m, 1) - 1:
+            out(m[i, j], " ")
+        end
+        out("/")
+    end
+    out("\n")
+end
+void poner(*f32[,] m):
+    m[0, 0] = 9
+end
+u8 salir(u32 n):
+    while true:
+        u8[] t
+        redim(t, [n])
+        t[n - 1] = 4
+        ret t[n - 1]
+    end
+end
+void crecer():
+    redim(cubo, [len(cubo) * 2 + 1])
+    cubo[len(cubo) - 1] = len(cubo)
+end
+i32 main():
+    f32[,] m
+    u8 n = 3
+    out(len(m), len(m, 1), "\n")
+    redim(m, [2, n])
+    for i from 0 to 1:
+        for j from 0 to 2:
+            m[i, j] = i * 3 + j + 1
+        end
+    end
+    ver(m)
+    redim(m, [2, 4])
+    ver(m)
+    redim(m, [3, 2])
+    ver(m)
+    redim(m, [1, 2])
+    poner(m)
+    ver(m)
+    out(suma(m), " ", salir(5), "\n")
+    redim(m, [0, 2])
+    out(len(m), suma(m), "\n")
+    redim(ps, [2])
+    ps[1] = {1.5, "hola"}
+    redim(ps, [3])
+    out("[", ps[1].s, ps[1].x, "][", ps[2].s, ps[2].x, "]\n")
+    crecer()
+    crecer()
+    crecer()
+    out(cubo[0], cubo[2], cubo[6], " ")
+    i32[,,] t
+    redim(t, [3, 2, 2])
+    t[2, 1, 1] = 5
+    redim(t, [4, 2, 3])
+    out(t[2, 1, 1], t[3, 1, 2], len(t, 2))
+    ret 0
+end

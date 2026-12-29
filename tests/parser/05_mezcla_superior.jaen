@@ -1,0 +1,8 @@
+u8 a
+void f():
+end
+u8 b = 1
+c := 2
+u8 g():
+end
+d := 3

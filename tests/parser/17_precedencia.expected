@@ -1,0 +1,67 @@
+PROGRAMA
+  FUNCION void f
+    cuerpo: BLOQUE
+      ASIGNACION a =
+        valor: BINARIO ||
+          izquierda: LITERAL entero 1
+          derecha: BINARIO &&
+            izquierda: LITERAL entero 2
+            derecha: LITERAL entero 3
+      ASIGNACION a =
+        valor: BINARIO &&
+          izquierda: LITERAL entero 1
+          derecha: BINARIO ==
+            izquierda: LITERAL entero 2
+            derecha: LITERAL entero 3
+      ASIGNACION a =
+        valor: BINARIO ==
+          izquierda: LITERAL entero 1
+          derecha: BINARIO |
+            izquierda: LITERAL entero 2
+            derecha: LITERAL entero 3
+      ASIGNACION a =
+        valor: BINARIO |
+          izquierda: LITERAL entero 1
+          derecha: BINARIO ^
+            izquierda: LITERAL entero 2
+            derecha: LITERAL entero 3
+      ASIGNACION a =
+        valor: BINARIO ^
+          izquierda: LITERAL entero 1
+          derecha: BINARIO &
+            izquierda: LITERAL entero 2
+            derecha: LITERAL entero 3
+      ASIGNACION a =
+        valor: BINARIO &
+          izquierda: LITERAL entero 1
+          derecha: BINARIO <<
+            izquierda: LITERAL entero 2
+            derecha: LITERAL entero 3
+      ASIGNACION a =
+        valor: BINARIO <<
+          izquierda: LITERAL entero 1
+          derecha: BINARIO +
+            izquierda: LITERAL entero 2
+            derecha: LITERAL entero 3
+      ASIGNACION a =
+        valor: BINARIO +
+          izquierda: LITERAL entero 1
+          derecha: BINARIO *
+            izquierda: LITERAL entero 2
+            derecha: LITERAL entero 3
+      ASIGNACION a =
+        valor: BINARIO *
+          izquierda: LITERAL entero 2
+          derecha: UNARIO -
+            operando: LITERAL entero 3
+      ASIGNACION a =
+        valor: UNARIO -
+          operando: BINARIO **
+            izquierda: LITERAL entero 2
+            derecha: LITERAL entero 2
+      ASIGNACION a =
+        valor: BINARIO +
+          izquierda: BINARIO *
+            izquierda: LITERAL entero 1
+            derecha: LITERAL entero 2
+          derecha: LITERAL entero 3

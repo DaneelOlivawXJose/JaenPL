@@ -1,0 +1,33 @@
+i32 main():
+    u8 a_u8 = inf
+    u8 b_u8 = -inf
+    out("u8 {b_u8} {a_u8}\n")
+    u16 a_u16 = inf
+    u16 b_u16 = -inf
+    out("u16 {b_u16} {a_u16}\n")
+    u32 a_u32 = inf
+    u32 b_u32 = -inf
+    out("u32 {b_u32} {a_u32}\n")
+    u64 a_u64 = inf
+    u64 b_u64 = -inf
+    out("u64 {b_u64} {a_u64}\n")
+    i8 a_i8 = inf
+    i8 b_i8 = -inf
+    out("i8 {b_i8} {a_i8}\n")
+    i16 a_i16 = inf
+    i16 b_i16 = -inf
+    out("i16 {b_i16} {a_i16}\n")
+    i32 a_i32 = inf
+    i32 b_i32 = -inf
+    out("i32 {b_i32} {a_i32}\n")
+    i64 a_i64 = inf
+    i64 b_i64 = -inf
+    out("i64 {b_i64} {a_i64}\n")
+    f32 a_f32 = inf
+    f32 b_f32 = -inf
+    out("f32 {b_f32} {a_f32}\n")
+    f64 a_f64 = inf
+    f64 b_f64 = -inf
+    out("f64 {b_f64} {a_f64}\n")
+    ret 0
+end

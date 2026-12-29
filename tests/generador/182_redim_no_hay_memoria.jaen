@@ -1,0 +1,6 @@
+i32 main():
+    f64[,,] v
+    i32 n = 2000000000
+    redim(v, [n, n, n])
+    ret 0
+end

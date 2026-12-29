@@ -1,0 +1,7 @@
+void f(*char c):
+end
+i32 main():
+    str s = "a"
+    f(s[0])
+    ret 0
+end

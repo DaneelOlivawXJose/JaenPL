@@ -1,0 +1,41 @@
+void sumar_uno(*u32 x):
+    x++
+end
+void dos_veces(*u32 x):
+    sumar_uno(x)
+    sumar_uno(x)
+end
+u32 siguiente(u32 x):
+    ret x + 1
+end
+void intercambiar(*i32 a, *i32 b):
+    t := a
+    a = b
+    b = t
+end
+void saludo(*str s):
+    s = "adios"
+end
+u32 g = 100
+i32 main():
+    u32 n = 5
+    sumar_uno(n)
+    out(n, " ")
+    dos_veces(n)
+    out(n, " ")
+    sumar_uno(g)
+    out(g, " ")
+    sumar_uno(3)
+    sumar_uno(n + 1)
+    out(n, " ", siguiente(n), " ", n, "\n")
+    a := 1
+    b := 2
+    intercambiar(a, b)
+    out(a, b, " ")
+    str s = "hola"
+    saludo(s)
+    out(s, " ")
+    u8 pequeno = 7
+    out(siguiente(pequeno))
+    ret 0
+end

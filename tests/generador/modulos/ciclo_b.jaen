@@ -1,0 +1,4 @@
+import "ciclo_a"
+void h():
+end
+export h

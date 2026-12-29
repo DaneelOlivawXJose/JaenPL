@@ -1,0 +1,6 @@
+i32 main():
+    str s = "ab"
+    i32 i = 2
+    out("a", s[i])
+    ret 0
+end

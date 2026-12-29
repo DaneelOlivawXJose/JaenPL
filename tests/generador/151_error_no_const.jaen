@@ -1,0 +1,5 @@
+i32 main():
+    u8 n = 3
+    f32[n] v
+    ret 0
+end

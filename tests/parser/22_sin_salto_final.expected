@@ -1,0 +1,5 @@
+PROGRAMA
+  FUNCION void f
+    cuerpo: BLOQUE
+      RET
+        valor: LITERAL entero 1

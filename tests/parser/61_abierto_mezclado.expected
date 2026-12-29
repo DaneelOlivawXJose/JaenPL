@@ -1,0 +1,1 @@
+ERROR linea 1: se esperaba TOK_CLOSE_CORCHETE y se encontro TOK_INT_LITERAL "3"

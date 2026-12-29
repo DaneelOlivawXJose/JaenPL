@@ -1,0 +1,8 @@
+import "modulos/sub/base"
+u32 triple(u32 x):
+    ret x
+end
+i32 main():
+    out(1)
+    ret 0
+end

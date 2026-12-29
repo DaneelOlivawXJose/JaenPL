@@ -1,0 +1,7 @@
+const u8 A = B
+const u8 B = A
+void f(u8[A] v):
+end
+i32 main():
+    ret 0
+end

@@ -1,0 +1,5 @@
+i32 main():
+    f32[] v
+    f32[3] w = v
+    ret 0
+end

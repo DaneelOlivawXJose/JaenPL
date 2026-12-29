@@ -1,0 +1,8 @@
+PROGRAMA
+  FUNCION void f
+    cuerpo: BLOQUE
+      DECL_VAR u8 a
+        valor: LITERAL inf
+      ASIGNACION a =
+        valor: UNARIO -
+          operando: LITERAL inf

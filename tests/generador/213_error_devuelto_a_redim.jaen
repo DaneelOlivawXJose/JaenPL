@@ -1,0 +1,10 @@
+f32[] f():
+    ret [1]
+end
+void g(*f32[] v):
+    redim(v, [2])
+end
+i32 main():
+    g(f())
+    ret 0
+end

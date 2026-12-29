@@ -1,0 +1,18 @@
+PROGRAMA
+  FUNCION void f
+    cuerpo: BLOQUE
+      LLAMADA nada
+      LLAMADA mover
+        LITERAL entero 1
+        BINARIO +
+          izquierda: VARIABLE v
+          derecha: LITERAL entero 2
+        LITERAL str "x"
+      LLAMADA f
+        LLAMADA g
+          VARIABLE x
+      DECL_VAR ? y
+        valor: BINARIO +
+          izquierda: LLAMADA h
+          derecha: LLAMADA k
+            LITERAL entero 1

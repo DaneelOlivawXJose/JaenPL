@@ -1,0 +1,8 @@
+1 TOK_INF "inf"
+1 TOK_MENOS "-"
+1 TOK_INF "inf"
+1 TOK_IDENTIFIER "info"
+1 TOK_IDENTIFIER "_inf"
+1 TOK_IDENTIFIER "inf2"
+1 TOK_NEWLINE "\n"
+2 TOK_EOF ""

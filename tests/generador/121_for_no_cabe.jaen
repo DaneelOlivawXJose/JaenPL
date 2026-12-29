@@ -1,0 +1,5 @@
+i32 main():
+    for u8 i from 0 to 256:
+    end
+    ret 0
+end

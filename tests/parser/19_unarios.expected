@@ -1,0 +1,29 @@
+PROGRAMA
+  FUNCION void f
+    cuerpo: BLOQUE
+      ASIGNACION a =
+        valor: UNARIO -
+          operando: VARIABLE x
+      ASIGNACION a =
+        valor: UNARIO !
+          operando: VARIABLE x
+      ASIGNACION a =
+        valor: UNARIO ~
+          operando: VARIABLE x
+      ASIGNACION a =
+        valor: UNARIO -
+          operando: UNARIO -
+            operando: VARIABLE x
+      ASIGNACION a =
+        valor: UNARIO !
+          operando: UNARIO !
+            operando: VARIABLE x
+      ASIGNACION a =
+        valor: BINARIO **
+          izquierda: LITERAL entero 2
+          derecha: UNARIO -
+            operando: LITERAL entero 1
+      ASIGNACION a =
+        valor: UNARIO -
+          operando: LLAMADA g
+            LITERAL entero 1

@@ -1,0 +1,16 @@
+import "modulos/mates.jaen"
+import "modulos/sub/base"
+import "modulos/solo_struct"
+import "modulos/mates"
+u32 llamadas = 77
+u32 ayuda(u32 x):
+    ret x + 1
+end
+struct Punto g = {1, 2}
+i32 main():
+    out(sumar(2, 3), " ", ayuda(1), " ", triple(4), " ", llamadas, " ", cuantas(), "\n")
+    struct Punto p = crear(1.5)
+    struct Q q = {9}
+    out(p.y, " ", q.q, " ", g.y)
+    ret 0
+end

@@ -1,0 +1,6 @@
+i32 main():
+    if true:
+        continue
+    end
+    ret 0
+end

@@ -1,0 +1,19 @@
+struct Motor:
+    u8 pin
+
+    f32 pos, vel
+    struct Punto[2] p
+end
+struct Punto:
+    f32 x
+end
+struct Motor f(*struct Motor m, struct Punto[] v):
+    m.pin = 3
+    m.p[1].x += v[0].x
+    m.pin++
+    struct Punto q = {1.5}
+    ret m
+end
+
+export f, Motor
+

@@ -1,0 +1,6 @@
+const u8 N = 3
+u8[N - 3] v
+i32 main():
+    out(1)
+    ret 0
+end

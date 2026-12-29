@@ -1,0 +1,8 @@
+f32[] f():
+    f32[,] m
+    ret m
+end
+i32 main():
+    f()
+    ret 0
+end

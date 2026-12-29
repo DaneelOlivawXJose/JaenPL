@@ -1,0 +1,6 @@
+const u32 N = 100000
+u8[N, N] v
+i32 main():
+    out(1)
+    ret 0
+end

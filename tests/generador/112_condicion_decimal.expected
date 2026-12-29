@@ -1,0 +1,2 @@
+ERROR linea 3: la condicion tiene que ser un bool o un entero, y es un f32
+[codigo 1]

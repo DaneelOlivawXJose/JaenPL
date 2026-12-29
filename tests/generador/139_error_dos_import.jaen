@@ -1,0 +1,6 @@
+import "modulos/sub/base"
+import "modulos/otro_triple"
+i32 main():
+    out(1)
+    ret 0
+end

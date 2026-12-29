@@ -1,0 +1,31 @@
+PROGRAMA
+  FUNCION void f
+    cuerpo: BLOQUE
+      ASIGNACION a =
+        valor: LITERAL entero 10
+      ASIGNACION a =
+        valor: LITERAL entero 1000
+      ASIGNACION a =
+        valor: LITERAL entero 255
+      ASIGNACION a =
+        valor: LITERAL entero 5
+      ASIGNACION a =
+        valor: LITERAL decimal 3.50
+      ASIGNACION a =
+        valor: LITERAL char 97
+      ASIGNACION a =
+        valor: LITERAL char 10
+      ASIGNACION a =
+        valor: LITERAL char 39
+      ASIGNACION a =
+        valor: LITERAL char 241
+      ASIGNACION a =
+        valor: LITERAL str "hola\n"
+      ASIGNACION a =
+        valor: LITERAL str ""
+      ASIGNACION a =
+        valor: LITERAL bool true
+      ASIGNACION a =
+        valor: LITERAL bool false
+      ASIGNACION a =
+        valor: LITERAL entero 18446744073709551615

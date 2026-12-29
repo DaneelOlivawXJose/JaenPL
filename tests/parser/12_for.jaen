@@ -1,0 +1,8 @@
+void f():
+    for u32 i from 1 to n:
+        x += i
+    end
+    for j from a + 1 to g(b) * 2:
+        x++
+    end
+end

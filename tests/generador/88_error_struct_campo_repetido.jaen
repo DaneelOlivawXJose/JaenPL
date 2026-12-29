@@ -1,0 +1,8 @@
+struct P:
+    u8 x
+    f32 x
+end
+i32 main():
+    out(1)
+    ret 0
+end

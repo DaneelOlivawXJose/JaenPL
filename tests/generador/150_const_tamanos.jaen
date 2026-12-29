@@ -1,0 +1,27 @@
+f32[N_X, N_Y] g
+struct Capa:
+    f32[N_X, N_Y] pesos
+    f32[N_Y] sesgo, salida
+end
+const u8 N_X = 2
+const N_Y := N_X * 2 - 1
+const i16 MENOS = -7
+const f32 PI = 3.5
+const f32[2] FIJO = [1, 2]
+f32[N_Y] fila(f32[N_X, N_Y] m, u8 i):
+    f32[N_Y] r
+    for j from 0 to N_Y - 1:
+        r[j] = m[i, j]
+    end
+    ret r
+end
+i32 main():
+    const u32 K = N_X + 2
+    u8[K] v = [1, 2, 3, 4]
+    g[N_X - 1, N_Y - 1] = 5
+    struct Capa c
+    c.pesos = g
+    f := fila(c.pesos, 1)
+    out(len(v), len(g), len(g, 1), len(c.sesgo), " ", f[2], " ", MENOS, " ", PI, " ", FIJO[1], " {N_Y}")
+    ret 0
+end

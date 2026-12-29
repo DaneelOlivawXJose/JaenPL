@@ -1,0 +1,25 @@
+PROGRAMA
+  DECL_VAR f32[2, 3] g
+    valor: LISTA
+      LISTA
+        LITERAL entero 1
+        LITERAL entero 2
+        LITERAL entero 3
+      LISTA
+        LITERAL entero 4
+        LITERAL entero 5
+        LITERAL entero 6
+  FUNCION u8[2, 2, 1] f
+    PARAMETRO *f32[2, 3] m
+    cuerpo: BLOQUE
+      ASIGNACION m =
+        indice: VARIABLE i
+        indice: BINARIO +
+          izquierda: VARIABLE j
+          derecha: LITERAL entero 1
+        valor: INDICE m
+          indice: LITERAL entero 0
+          indice: VARIABLE i
+      INCREMENTO m ++
+        indice: LITERAL entero 1
+        indice: LITERAL entero 2

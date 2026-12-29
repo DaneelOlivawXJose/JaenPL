@@ -1,0 +1,5 @@
+i32 main():
+    while "a":
+    end
+    ret 0
+end

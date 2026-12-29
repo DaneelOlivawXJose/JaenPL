@@ -1,0 +1,43 @@
+f64[2, 2] por(f64[2, 3] a, f64[3, 2] b):
+    f64[2, 2] c
+    for i from 0 to len(a) - 1:
+        for j from 0 to len(b, 1) - 1:
+            for k from 0 to len(b) - 1:
+                c[i, j] += a[i, k] * b[k, j]
+            end
+        end
+    end
+    ret c
+end
+f64[3, 2] traspuesta(f64[2, 3] a):
+    f64[3, 2] t
+    for i from 0 to 1:
+        for j from 0 to 2:
+            t[j, i] = a[i, j]
+        end
+    end
+    ret t
+end
+void doblar(*f64[2, 2] m):
+    for i from 0 to 1:
+        for j from 0 to 1:
+            m[i, j] *= 2
+        end
+    end
+end
+void sumar(*f64 x):
+    x += 0.5
+end
+f64[2, 3] g = [[1, 2, 3], [4, 5, 6]]
+i32 main():
+    t := traspuesta(g)
+    out("{t[0, 0]} {t[0, 1]} {t[1, 0]} {t[1, 1]} {t[2, 0]} {t[2, 1]}\n")
+    c := por(g, t)
+    out("{c[0, 0]} {c[0, 1]} {c[1, 0]} {c[1, 1]}\n")
+    doblar(c)
+    sumar(c[1, 0])
+    out("{c[0, 0]} {c[0, 1]} {c[1, 0]} {c[1, 1]}\n")
+    d := por([[1, 0, 0], [0, 1, 0]], [[1, 2], [3, 4], [5, 6]])
+    out(d[0, 1], d[1, 0])
+    ret 0
+end

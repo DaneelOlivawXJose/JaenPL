@@ -1,0 +1,5 @@
+i32 main():
+    u8[3] a
+    out(a[1.5])
+    ret 0
+end

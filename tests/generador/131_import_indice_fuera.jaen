@@ -1,0 +1,6 @@
+import "modulos/sub/base"
+i32 main():
+    out(leer([1, 2], 1))
+    out(leer([1, 2], 2))
+    ret 0
+end

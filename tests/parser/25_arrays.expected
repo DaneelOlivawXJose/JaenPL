@@ -1,0 +1,31 @@
+PROGRAMA
+  DECL_VAR u8[4] g
+  FUNCION f32[3] f
+    PARAMETRO *u8[4] a
+    PARAMETRO str[2] b
+    PARAMETRO *u8 c
+    cuerpo: BLOQUE
+      DECL_VAR u8[2] v
+        valor: LISTA
+          LITERAL entero 1
+          BINARIO +
+            izquierda: INDICE a
+              indice: LITERAL entero 0
+            derecha: LITERAL entero 2
+      ASIGNACION v =
+        indice: BINARIO +
+          izquierda: VARIABLE i
+          derecha: LITERAL entero 1
+        valor: INDICE a
+          indice: INDICE a
+            indice: VARIABLE c
+      ASIGNACION v +=
+        indice: LITERAL entero 0
+        valor: LITERAL entero 1
+      INCREMENTO v ++
+        indice: LITERAL entero 1
+      RET
+        valor: LISTA
+          LITERAL decimal 1.0
+          LITERAL decimal 2.0
+          LITERAL decimal 3.0

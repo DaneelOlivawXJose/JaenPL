@@ -1,0 +1,4 @@
+import "ciclo_b"
+void f():
+end
+export f

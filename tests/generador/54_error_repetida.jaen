@@ -1,0 +1,5 @@
+u8 x
+i32 main():
+    u8 x = 3
+    ret 0
+end

@@ -1,0 +1,6 @@
+struct P {
+    f32 x;
+};
+
+void main():
+end

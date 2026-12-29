@@ -1,0 +1,2 @@
+ERROR linea 7: f ya usa la global v por su nombre, y le cambia el tamano: no se le puede pasar como parametro
+[codigo 1]

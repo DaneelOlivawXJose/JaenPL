@@ -1,0 +1,10 @@
+PROGRAMA
+  DECL_VAR u8 a
+    valor: LITERAL entero 3
+  DECL_VAR f32 b
+  DECL_VAR ? c
+    valor: LITERAL entero 100
+  DECL_VAR str d
+    valor: LITERAL str "hola"
+  FUNCION void f
+    cuerpo: BLOQUE

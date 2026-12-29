@@ -1,0 +1,8 @@
+const u8 N = 3
+void f(*u8 x):
+    x++
+end
+i32 main():
+    f(N)
+    ret 0
+end

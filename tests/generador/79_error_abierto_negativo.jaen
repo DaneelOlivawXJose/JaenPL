@@ -1,0 +1,7 @@
+u8 f(u8[] v):
+    ret v[-1]
+end
+i32 main():
+    out(1)
+    ret 0
+end

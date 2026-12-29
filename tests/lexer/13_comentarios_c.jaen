@@ -1,0 +1,15 @@
+x // comentario de una línea con tildes: ñ á é
+/* empieza aquí
+y sigue aquí */ y
+/* a */ /* b */ z
+// linea entera
+    // comentario con sangria
+a / b /= c
+/**/ d /***/ e /*/ f */ g
+"// no /* es */ comentario"
+// HH88 no abre nada
+/* 88HH HH */ h HH // la hora
+HH88 // /* */ 88HH i
+/* uno /* dos */ j
+k//pegado
+l // sin salto final

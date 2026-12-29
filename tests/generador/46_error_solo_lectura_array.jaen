@@ -1,0 +1,7 @@
+void f(u8[2] v):
+    v[0]++
+end
+i32 main():
+    f([1, 2])
+    ret 0
+end

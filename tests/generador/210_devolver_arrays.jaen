@@ -1,0 +1,85 @@
+f32[] g = [1, 2]
+f32[] doble_g = doble(g)
+f32[] rango(i32 n):
+    f32[] v
+    redim(v, [n])
+    for i from 0 to n - 1:
+        v[i] = i
+    end
+    ret v
+end
+f32[] doble(f32[] v):
+    f32[] r = v
+    for i from 0 to len(r) - 1:
+        r[i] *= 2
+    end
+    ret r
+end
+f32[,] mult(f32[,] a, f32[,] b):
+    f32[,] c
+    redim(c, [len(a), len(b, 1)])
+    for i from 0 to len(a) - 1:
+        for j from 0 to len(b, 1) - 1:
+            for k from 0 to len(b) - 1:
+                c[i, j] += a[i, k] * b[k, j]
+            end
+        end
+    end
+    ret c
+end
+f32 suma(f32[] v):
+    f32 t
+    for i from 0 to len(v) - 1:
+        t += v[i]
+    end
+    ret t
+end
+f32[] igual(f32[] v):
+    ret v
+end
+f32[] global():
+    ret g
+end
+f32[] segun(i32 n):
+    while true:
+        f32[] otra = [9]
+        if n == 0:
+            ret [5, 6, 7]
+        elsif n == 1:
+            f32[2] fija = [3, 4]
+            ret fija
+        end
+        ret doble(otra)
+    end
+end
+void crecer(*f32[] v):
+    v = doble(v)
+end
+struct P:
+    f32 x
+    str s
+end
+struct P[] puntos():
+    ret [{1, "a"}, {2, "b"}]
+end
+i32 main():
+    f32[] v = rango(4)
+    out(len(v), v[3], " ", suma(doble(doble(rango(4)))), " ", len(rango(7)), " ", rango(5)[4], "\n")
+    v = doble(v)
+    w := igual(v)
+    w[0] = 50
+    crecer(v)
+    out(v[0], v[3], " ", w[0], w[3], "\n")
+    h := global()
+    h[0] = 8
+    out(g[0], h[0], doble_g[1], "\n")
+    out(suma(segun(0)), " ", suma(segun(1)), " ", suma(segun(2)), "\n")
+    f32[2, 2] a = [[1, 1], [0, 1]]
+    c := mult(mult(a, a), mult(a, a))
+    out(c[0, 0], c[0, 1], c[1, 0], c[1, 1], len(mult(a, a), 1), "\n")
+    rango(3)
+    while suma(rango(len(v))) > 100:
+    end
+    out(puntos()[1].x, puntos()[1].s, len(puntos()), " ", rango(3)[2] + rango(3)[1], " ", suma(v) ** 2)
+    ret 0
+end

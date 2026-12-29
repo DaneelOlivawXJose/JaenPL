@@ -1,0 +1,4 @@
+struct P:
+    f32 x
+end
+export p.x 1.

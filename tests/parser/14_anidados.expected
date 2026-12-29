@@ -1,0 +1,21 @@
+PROGRAMA
+  FUNCION void f
+    cuerpo: BLOQUE
+      WHILE
+        condicion: VARIABLE a
+        cuerpo: BLOQUE
+          FOR ? i
+            desde: LITERAL entero 0
+            hasta: LITERAL entero 3
+            cuerpo: BLOQUE
+              IF
+                condicion: VARIABLE b
+                entonces: BLOQUE
+                  RET
+                    valor: VARIABLE i
+              ASIGNACION x =
+                valor: LITERAL entero 1
+          ASIGNACION y =
+            valor: LITERAL entero 2
+      ASIGNACION z =
+        valor: LITERAL entero 3

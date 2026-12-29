@@ -1,0 +1,5 @@
+struct P: f32 x
+end
+
+void main():
+end

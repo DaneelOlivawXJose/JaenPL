@@ -1,0 +1,8 @@
+PROGRAMA
+  IMPORT "a"
+  FUNCION void f
+    cuerpo: BLOQUE
+      ASIGNACION x =
+        valor: BINARIO +
+          izquierda: LITERAL entero 1
+          derecha: LITERAL entero 2

@@ -1,0 +1,39 @@
+void ordenar(*i32[5] v):
+    for i from 0 to len(v) - 2:
+        for j from 0 to len(v) - 2 - i:
+            if v[j] > v[j + 1]:
+                intercambiar(v[j], v[j + 1])
+            end
+        end
+    end
+end
+void intercambiar(*i32 a, *i32 b):
+    t := a
+    a = b
+    b = t
+end
+i32 suma(i32[5] v):
+    s := 0
+    for i from 0 to len(v) - 1:
+        s += v[i]
+    end
+    ret s
+end
+i32 suma_dos_veces(i32[5] v):
+    ret suma(v) + suma(v)
+end
+i32[5] ordenado(i32[5] v):
+    i32[5] w = v
+    ordenar(w)
+    ret w
+end
+i32 main():
+    i32[5] v = [5, -1, 4, 2, 3]
+    w := ordenado(v)
+    for i from 0 to 4:
+        out(v[i], ":", w[i], " ")
+    end
+    ordenar(v)
+    out(v[0], v[4], " ", suma_dos_veces(v), " ", suma([1, 1, 1, 1, 1]), " ", suma(ordenado(v)))
+    ret 0
+end

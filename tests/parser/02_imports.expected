@@ -1,0 +1,6 @@
+PROGRAMA
+  IMPORT "motor"
+  IMPORT "sensores"
+  IMPORT "lib/pid"
+  FUNCION void f
+    cuerpo: BLOQUE

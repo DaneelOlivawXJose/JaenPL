@@ -1,0 +1,10 @@
+u32 ayuda(u32 x):
+    ret x * 3
+end
+u32 triple(u32 x):
+    ret ayuda(x)
+end
+u8 leer(u8[] v, u32 i):
+    ret v[i]
+end
+export triple, leer

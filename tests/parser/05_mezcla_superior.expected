@@ -1,0 +1,12 @@
+PROGRAMA
+  DECL_VAR u8 a
+  FUNCION void f
+    cuerpo: BLOQUE
+  DECL_VAR u8 b
+    valor: LITERAL entero 1
+  DECL_VAR ? c
+    valor: LITERAL entero 2
+  FUNCION u8 g
+    cuerpo: BLOQUE
+  DECL_VAR ? d
+    valor: LITERAL entero 3

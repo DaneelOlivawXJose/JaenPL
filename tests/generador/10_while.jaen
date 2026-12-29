@@ -1,0 +1,14 @@
+i32 main():
+    i := 0
+    while true:
+        i++
+        if i == 3:
+            continue
+        end
+        if i > 5:
+            break
+        end
+        out("{i} ")
+    end
+    ret 0
+end

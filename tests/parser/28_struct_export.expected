@@ -1,0 +1,35 @@
+PROGRAMA
+  STRUCT Motor
+    MIEMBRO u8 pin
+    MIEMBRO f32 pos
+    MIEMBRO f32 vel
+    MIEMBRO struct Punto[2] p
+  STRUCT Punto
+    MIEMBRO f32 x
+  FUNCION struct Motor f
+    PARAMETRO *struct Motor m
+    PARAMETRO struct Punto[] v
+    cuerpo: BLOQUE
+      ASIGNACION =
+        lugar: CAMPO pin
+          de: VARIABLE m
+        valor: LITERAL entero 3
+      ASIGNACION +=
+        lugar: CAMPO x
+          de: INDICE
+            array: CAMPO p
+              de: VARIABLE m
+            indice: LITERAL entero 1
+        valor: CAMPO x
+          de: INDICE v
+            indice: LITERAL entero 0
+      INCREMENTO ++
+        lugar: CAMPO pin
+          de: VARIABLE m
+      DECL_VAR struct Punto q
+        valor: LISTA {}
+          LITERAL decimal 1.5
+      RET
+        valor: VARIABLE m
+  EXPORT f
+  EXPORT Motor

@@ -1,0 +1,10 @@
+u32 printf(u32 int):
+    ret int + 1
+end
+u32 y0 = 4
+i32 main():
+    u32 register = printf(y0)
+    u32 printf = 7
+    out("{register} {printf}")
+    ret 0
+end

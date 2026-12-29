@@ -1,0 +1,5 @@
+import "modulos/ciclo_a"
+i32 main():
+    out(1)
+    ret 0
+end

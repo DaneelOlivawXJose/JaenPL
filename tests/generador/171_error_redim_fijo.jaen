@@ -1,0 +1,5 @@
+i32 main():
+    f32[3] v
+    redim(v, [4])
+    ret 0
+end

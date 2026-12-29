@@ -1,0 +1,19 @@
+PROGRAMA
+  FUNCION void f
+    cuerpo: BLOQUE
+      FOR u32 i
+        desde: LITERAL entero 1
+        hasta: VARIABLE n
+        cuerpo: BLOQUE
+          ASIGNACION x +=
+            valor: VARIABLE i
+      FOR ? j
+        desde: BINARIO +
+          izquierda: VARIABLE a
+          derecha: LITERAL entero 1
+        hasta: BINARIO *
+          izquierda: LLAMADA g
+            VARIABLE b
+          derecha: LITERAL entero 2
+        cuerpo: BLOQUE
+          INCREMENTO x ++

@@ -1,0 +1,7 @@
+i32 main():
+    u8[3] a
+    i := -1
+    a[i] = 3
+    out("no llega")
+    ret 0
+end

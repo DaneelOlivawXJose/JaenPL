@@ -1,0 +1,7 @@
+i32 main():
+    f32[] v
+    i32 n = -2
+    out("a")
+    redim(v, [n])
+    ret 0
+end

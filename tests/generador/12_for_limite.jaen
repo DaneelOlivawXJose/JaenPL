@@ -1,0 +1,11 @@
+i32 main():
+    u32 n = 0
+    for u8 i from 250 to 255:
+        n++
+    end
+    for i8 k from -128 to 127:
+        n++
+    end
+    out(n)
+    ret 0
+end

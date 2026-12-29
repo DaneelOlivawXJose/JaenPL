@@ -1,0 +1,30 @@
+u8[4] g = [1, 2, 3, 4]
+str[2] vacios
+f64[2] ceros
+i32[3] cuadrados(i32 n):
+    ret [n, n ** 2, n ** 3]
+end
+i32 main():
+    u8[4] copia = g
+    copia[0] = 9
+    out(g[0], copia[0], " ")
+    h := copia
+    h[3]++
+    out(copia[3], h[3], " ")
+    g = h
+    out(g[0], g[3], " ")
+    g = [7, 7, 7, 7]
+    out(g[2], " ")
+    i32[3] c = cuadrados(3)
+    out("{c[0]} {c[1]} {c[2]} ")
+    suma := 0
+    for i from 0 to len(c) - 1:
+        suma += c[i]
+    end
+    out(suma, " ", c[c[0] - 1], " ", len(g), "\n")
+    out("[{vacios[0]}{vacios[1]}] {ceros[1]}\n")
+    u8[3] lim = [inf, -inf, inf - 1]
+    lim[1] = inf
+    out(lim[0], " ", lim[1], " ", lim[2], " ", lim[0] == inf)
+    ret 0
+end

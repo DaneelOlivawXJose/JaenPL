@@ -1,0 +1,6 @@
+void f():
+end
+u8 g():
+    ret "a"
+end
+export g

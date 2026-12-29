@@ -1,0 +1,63 @@
+struct Motor:
+    u8 pin
+    str nombre
+    struct Punto pos
+    f32[3] hist
+end
+struct Punto:
+    f32 x, y
+end
+struct Punto origen
+struct Punto g = {7, 8}
+struct Punto crear(f32 x, f32 y):
+    ret {x, y}
+end
+struct Punto sumar(struct Punto a, struct Punto b):
+    struct Punto r
+    r.x = a.x + b.x
+    r.y = a.y + b.y
+    ret r
+end
+void mover(*struct Motor m, f32 dx):
+    m.pos.x += dx
+    m.hist[len(m.hist) - 1] = dx
+    doblar(m.pos.y)
+    m.pin++
+end
+void doblar(*f32 x):
+    x *= 2
+end
+f32 total(struct Punto[] v):
+    f32 t
+    for i from 0 to len(v) - 1:
+        t += v[i].x * v[i].y
+    end
+    ret t
+end
+void poner(*struct Punto[2] v):
+    v[1] = {5, 6}
+end
+i32 main():
+    struct Motor m = {3, "izq", {1, 2}, [0, 0, 0]}
+    mover(m, 0.5)
+    out("{m.pin} {m.nombre} {m.pos.x} {m.pos.y} {m.hist[0]} {m.hist[2]}\n")
+    struct Motor vacio
+    out("[{vacio.nombre}] {vacio.pin} {vacio.hist[1]}\n")
+    copia := m
+    copia.pos.x = 100
+    copia.hist[2] = 9
+    out(m.pos.x, " ", copia.pos.x, " ", m.hist[2], "\n")
+    p := sumar(crear(1, 2), {10, 20})
+    out(p.x, " ", p.y, " ", crear(4, 5).y, " ", g.x + origen.x, "\n")
+    struct Punto[2] v = [{1, 2}, {3, 4}]
+    out(total(v), " ")
+    poner(v)
+    out(total(v), " ", total([p, {1, 1}, g]), "\n")
+    struct Motor[2] ms
+    ms[1].pos = v[0]
+    ms[1].hist[0] = inf
+    ms[1].pin = inf
+    i := 1
+    out(ms[i].pos.y, ms[i].hist[0], ms[i].pin, ms[0].pin, "[", ms[0].nombre, "]")
+    ret 0
+end

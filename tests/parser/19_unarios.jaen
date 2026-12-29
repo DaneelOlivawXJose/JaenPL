@@ -1,0 +1,9 @@
+void f():
+    a = -x
+    a = !x
+    a = ~x
+    a = - -x
+    a = !!x
+    a = 2 ** -1
+    a = -g(1)
+end

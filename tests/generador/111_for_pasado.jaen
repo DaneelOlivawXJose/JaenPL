@@ -1,0 +1,9 @@
+void f(*i32 x):
+    x++
+end
+i32 main():
+    for i from 0 to 3:
+        f(i)
+    end
+    ret 0
+end

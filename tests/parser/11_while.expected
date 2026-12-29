@@ -1,0 +1,16 @@
+PROGRAMA
+  FUNCION void f
+    cuerpo: BLOQUE
+      WHILE
+        condicion: BINARIO <
+          izquierda: VARIABLE a
+          derecha: LITERAL entero 10
+        cuerpo: BLOQUE
+          INCREMENTO a ++
+          IF
+            condicion: BINARIO ==
+              izquierda: VARIABLE a
+              derecha: LITERAL entero 5
+            entonces: BLOQUE
+              CONTINUE
+          BREAK

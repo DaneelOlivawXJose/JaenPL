@@ -1,0 +1,10 @@
+void f(*u8[] v):
+    v[0] = 1
+end
+void h(u8[] v):
+    f(v)
+end
+i32 main():
+    out(1)
+    ret 0
+end

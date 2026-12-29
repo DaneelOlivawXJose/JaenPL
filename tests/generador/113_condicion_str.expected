@@ -1,0 +1,2 @@
+ERROR linea 2: la condicion tiene que ser un bool o un entero, y es un str
+[codigo 1]

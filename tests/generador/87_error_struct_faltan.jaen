@@ -1,0 +1,10 @@
+struct P:
+    u8 x
+end
+struct Q:
+    u8 x
+end
+i32 main():
+    struct P p = {1, 2}
+    ret 0
+end

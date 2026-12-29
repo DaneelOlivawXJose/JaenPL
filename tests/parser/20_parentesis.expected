@@ -1,0 +1,34 @@
+PROGRAMA
+  FUNCION void f
+    cuerpo: BLOQUE
+      ASIGNACION a =
+        valor: BINARIO *
+          izquierda: BINARIO +
+            izquierda: LITERAL entero 1
+            derecha: LITERAL entero 2
+          derecha: LITERAL entero 3
+      ASIGNACION a =
+        valor: BINARIO +
+          izquierda: LITERAL entero 1
+          derecha: BINARIO *
+            izquierda: LITERAL entero 2
+            derecha: LITERAL entero 3
+      ASIGNACION a =
+        valor: VARIABLE x
+      ASIGNACION a =
+        valor: BINARIO -
+          izquierda: VARIABLE a
+          derecha: BINARIO -
+            izquierda: VARIABLE b
+            derecha: VARIABLE c
+      ASIGNACION a =
+        valor: BINARIO **
+          izquierda: BINARIO **
+            izquierda: LITERAL entero 2
+            derecha: LITERAL entero 3
+          derecha: LITERAL entero 2
+      IF
+        condicion: BINARIO >
+          izquierda: VARIABLE a
+          derecha: LITERAL entero 0
+        entonces: BLOQUE

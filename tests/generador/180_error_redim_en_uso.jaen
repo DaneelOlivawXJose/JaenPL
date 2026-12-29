@@ -1,0 +1,16 @@
+u8[] v
+void a(u8[] x):
+    b()
+    out(x[0])
+end
+void b():
+    redim(v, [100])
+end
+u8 c():
+    b()
+    ret 1
+end
+i32 main():
+    a(v)
+    ret 0
+end

@@ -1,0 +1,5 @@
+void f():
+    ret
+    ret 0
+    ret a + g(b)
+end

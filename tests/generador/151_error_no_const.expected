@@ -1,0 +1,2 @@
+ERROR linea 3: n no es const, y aqui es el tamano de un array (si tiene que cambiar, declara el array sin tamano, como f32[] v, y usa redim)
+[codigo 1]

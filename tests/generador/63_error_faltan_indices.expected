@@ -1,0 +1,2 @@
+ERROR linea 3: a es un f32[2, 3]: necesita 2 indices, y aqui hay 1
+[codigo 1]

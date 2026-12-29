@@ -1,0 +1,10 @@
+PROGRAMA
+  FUNCION void f
+    cuerpo: BLOQUE
+      DECL_VAR u8 a
+        valor: LITERAL entero 3
+      DECL_VAR f32 b
+      DECL_VAR ? c
+        valor: BINARIO +
+          izquierda: VARIABLE a
+          derecha: LITERAL entero 1

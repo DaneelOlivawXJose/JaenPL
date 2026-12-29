@@ -1,0 +1,16 @@
+i32 main():
+    out(par(10), " ", par(7))
+    ret 0
+end
+bool par(u32 n):
+    if n == 0:
+        ret true
+    end
+    ret impar(n - 1)
+end
+bool impar(u32 n):
+    if n == 0:
+        ret false
+    end
+    ret par(n - 1)
+end
