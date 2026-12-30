@@ -143,6 +143,16 @@ export sumar, factorial       // la última línea de lib/mates.jaen
 
 Los errores dicen la línea. Al ejecutar, salirse de un array para el programa.
 
+## Extensión
+
+Vete a jaen-vscode y leete el README
+
+<div align="center">
+<img src="imgs/mandle.jpg" width="350"/>
+<figcaption><em>Mis README.md</em></figcaption>
+
+</div>
+
 ## Qué falta
 
 - Muchas cosas
