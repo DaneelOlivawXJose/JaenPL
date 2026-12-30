@@ -139,6 +139,33 @@ static int gjaen(int argc, char* argv[])
     return resultado;
 }
 
+// Para el editor: lee el programa por la entrada estandar y solo dice si hay un error
+static int comprobar(const char* ruta)
+{
+    size_t largo = 0, capacidad = 4096, leidos;
+    char* texto = malloc(capacidad);
+    while (texto != NULL && (leidos = fread(texto + largo, 1, capacidad - largo - 1, stdin)) > 0)
+    {
+        largo += leidos;
+        if (largo + 1 == capacidad)
+            texto = realloc(texto, capacidad *= 2);
+    }
+    if (texto == NULL)
+    {
+        fprintf(stderr, "No queda memoria\n");
+        return ERR_GENERADOR;
+    }
+    texto[largo] = '\0';
+
+    ListaTokens lista_tokens = lexer_texto(texto, 1, false);
+    if (lista_tokens.tokens == NULL)
+        return ERR_LEXER;
+    fclose(generar_c(ruta, parser_main(lista_tokens)));
+    free(lista_tokens.tokens);
+    free(lista_tokens.fuente);
+    return 0;
+}
+
 // --tokens, --ast y --c son para depurar
 int main(int argc, char* argv[])
 {
@@ -146,6 +173,8 @@ int main(int argc, char* argv[])
         return gjaen(argc, argv);
     if (argc < 3)
         return error_uso();
+    if (strcmp(argv[1], "--comprobar") == 0)
+        return comprobar(argv[2]);
 
     char *p = strstr(argv[POS_PUNTO_JAEN], ".jaen");
 

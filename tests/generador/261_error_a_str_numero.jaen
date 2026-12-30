@@ -1,0 +1,4 @@
+i32 main():
+    out(a_str(65))
+    ret 0
+end

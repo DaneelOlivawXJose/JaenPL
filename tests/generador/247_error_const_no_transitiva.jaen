@@ -1,0 +1,5 @@
+import "modulos/mas_constantes"
+i32 main():
+    out(PI)
+    ret 0
+end

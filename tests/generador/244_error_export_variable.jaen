@@ -1,0 +1,5 @@
+u8 x
+i32 main():
+    ret 0
+end
+export x

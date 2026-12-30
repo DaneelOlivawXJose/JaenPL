@@ -1,0 +1,6 @@
+str a_str(i32 x):
+    ret "a"
+end
+i32 main():
+    ret 0
+end

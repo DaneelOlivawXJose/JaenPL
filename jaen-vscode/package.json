@@ -1,0 +1,60 @@
+{
+  "name": "jaen",
+  "displayName": "Jaén",
+  "description": "¿Te creías en serio que había descripción? No me conoces ni un pelo, vete al README.md",
+  "publisher": "jaen",
+  "version": "0.3.3",
+  "icon": "iconos/jaen.png",
+  "galleryBanner": { "color": "#5F7D2C", "theme": "dark" },
+  "repository": { "type": "git", "url": "https://github.com/DaneelOlivawXJose/JaenPL.git" },
+  "engines": { "vscode": "^1.75.0" },
+  "categories": ["Programming Languages", "Linters", "Formatters", "Snippets"],
+  "main": "./extension.js",
+  "extensionKind": ["workspace"],
+  "capabilities": { "untrustedWorkspaces": { "supported": true } },
+  "contributes": {
+    "languages": [{
+      "id": "jaen",
+      "aliases": ["Jaén", "jaen"],
+      "extensions": [".jaen"],
+      "configuration": "./language-configuration.json",
+      "icon": { "light": "./iconos/jaen.svg", "dark": "./iconos/jaen.svg" }
+    }],
+    "grammars": [{
+      "language": "jaen",
+      "scopeName": "source.jaen",
+      "path": "./syntaxes/jaen.tmLanguage.json"
+    }],
+    "commands": [{ "command": "jaen.formatear", "title": "Formatear", "category": "Jaén" }],
+    "keybindings": [{
+      "command": "jaen.formatear",
+      "key": "ctrl+k",
+      "when": "editorTextFocus && editorLangId == jaen && !editorReadonly"
+    }],
+    "configuration": {
+      "title": "Jaén",
+      "properties": {
+        "jaen.gjaen": {
+          "type": "string",
+          "default": "gjaen",
+          "scope": "machine",
+          "description": "El comando gjaen, o su ruta completa en Linux."
+        },
+        "jaen.erroresEnLinea": {
+          "type": "boolean",
+          "default": true,
+          "description": "Escribe el error al final de la línea, además de subrayarlo."
+        }
+      }
+    },
+    "configurationDefaults": {
+      "[jaen]": {
+        "editor.defaultFormatter": "jaen.jaen",
+        "editor.quickSuggestions": { "other": "on", "comments": "off", "strings": "on" },
+        "editor.wordBasedSuggestions": "off",
+        "editor.tabSize": 4,
+        "editor.insertSpaces": true
+      }
+    }
+  }
+}

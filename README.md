@@ -52,6 +52,13 @@ gjaen hola.jaen -en bin/      # crea bin/hola (la carpeta tiene que existir)
 ./hola
 ```
 
+## Extensión de VS Code
+
+Colores, errores al escribir, sugerencias y formateo con `Ctrl+K`. Está en [`jaen-vscode/`](jaen-vscode/).
+
+1. Descarga `jaen.vsix` de [Releases](https://github.com/DaneelOlivawXJose/JaenPL/releases).
+2. En VS Code: Extensiones → `...` → **Instalar desde VSIX**.
+
 ## El lenguaje (0 originalidad al respecto)
 
 <div align="center">
@@ -115,7 +122,7 @@ struct Motor motor = {3, 0, 1.5}
 
 Copiada histórica de C
 
-**Imports.** Solo se ve lo que el otro fichero pone en `export`, que va al final.
+**Imports.** Solo se ve lo que el otro fichero pone en `export`, que va al final. Se pueden exportar funciones, structs y `const`.
 
 ```
 import "lib/mates"            // lib/mates.jaen, desde la carpeta de este fichero
@@ -132,6 +139,7 @@ export sumar, factorial       // la última línea de lib/mates.jaen
 | `len(v)`, `len(m, 1)`, `len(s)` | Tamaño de un array, de una dimensión o de un texto |
 | `redim(v, [n])`                 | Cambia el tamaño de un array                       |
 | `a_f32(x)`, `a_u8(x)`...        | Convierte entre números                            |
+| `a_str(v)`                      | Crea un texto con las letras de un `char[]`        |
 
 Los errores dicen la línea. Al ejecutar, salirse de un array para el programa.
 

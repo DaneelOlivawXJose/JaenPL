@@ -1,0 +1,52 @@
+struct P:
+    str nombre
+end
+str g = a_str(['g', 'l', 'o'])
+str cortar(str s, i32 inicio, i32 fin):
+    char[] r
+    redim(r, [fin - inicio + 1])
+    for i from inicio to fin:
+        r[i - inicio] = s[i]
+    end
+    ret a_str(r)
+end
+char[] letras(str s):
+    char[] r
+    redim(r, [len(s)])
+    for i from 0 to len(s) - 1:
+        r[i] = s[i]
+    end
+    ret r
+end
+str unir(str a, str b):
+    char[] r
+    redim(r, [len(a) + len(b)])
+    for i from 0 to len(a) - 1:
+        r[i] = a[i]
+    end
+    for i from 0 to len(b) - 1:
+        r[len(a) + i] = b[i]
+    end
+    ret a_str(r)
+end
+i32 main():
+    str c = cortar("hola mundo", 5, 9)
+    out("{c} {len(c)} {c[0]} {g}\n")
+    char[3] f = ['a', 'b', 'c']
+    str s = a_str(f)
+    f[0] = 'z'
+    out(s, " ", a_str(f), " ", a_str(letras("ada")), " ", len(a_str(letras("ada"))), "\n")
+    char[] vacio
+    char[4] ceros = ['x', '\0', 'y', '\0']
+    out("[{a_str(vacio)}] [{a_str(ceros)}]\n")
+    struct P p = {unir("uno", "dos")}
+    str[2] v = [unir(p.nombre, "!"), a_str(['o', 'k'])]
+    out("{p.nombre} {v[0]} {v[1]}\n")
+    str largo = ""
+    for i from 1 to 300:
+        largo = unir(largo, "ab")
+        a_str(f)
+    end
+    out(len(largo), " ", largo[599], " ", cortar(largo, 0, 3), "\n")
+    ret 0
+end

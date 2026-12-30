@@ -1,0 +1,23 @@
+import "modulos/constantes"
+import "modulos/mas_constantes"
+struct Q:
+    f32[N, M] m
+end
+f64 g = TAU + PI
+f32 suma(f32[] v):
+    f32 t
+    for i from 0 to len(v) - 1:
+        t += v[i]
+    end
+    ret t
+end
+i32 main():
+    f32[DOBLE] a
+    struct Q q
+    const u32 K = M * N
+    u8[K] b
+    f32[] w = W
+    redim(w, [3])
+    out("{N} {PI} {TAU} {M} {g} {len(a)} {len(q.m, 1)} {len(b)} {suma(V)} {suma(W)} {len(w)} {S} {S[0]} {MIN} {ORIGEN.x} {area(2.0)}\n")
+    ret 0
+end

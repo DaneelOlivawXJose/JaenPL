@@ -1,0 +1,5 @@
+i32 main():
+    i32 n = -1
+    out(2 ** n)
+    ret 0
+end

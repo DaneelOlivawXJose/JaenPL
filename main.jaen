@@ -1,0 +1,11 @@
+import "./lib/math.jaen"
+import "./lib/strlib.jaen"
+
+i32 main(i32 argc, str[] argv):
+
+    i16 n = str_a_i16(argv[1])
+    f64 x = str_a_f64(argv[2])
+    out("Raiz {n}-esima de {x} = {raiz_n(x,n)}\n")
+
+    ret 0
+end

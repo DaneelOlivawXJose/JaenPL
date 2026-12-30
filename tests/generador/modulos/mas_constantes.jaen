@@ -1,0 +1,7 @@
+import "constantes"
+const f64 TAU = PI * 2.0
+const u32 M = N + 1
+f64 area(f64 r):
+    ret PI * r * r
+end
+export TAU, M, area

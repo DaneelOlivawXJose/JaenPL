@@ -31,6 +31,7 @@ static bool iguales(const char *a, const char *b)
 static bool es_del_lenguaje(const char *nombre)
 {
     return iguales(nombre, "out") || iguales(nombre, "len") || iguales(nombre, "redim") ||
+           iguales(nombre, "a_str") ||
            tipo_casteo(nombre) != TIPO_NINGUNO;
 }
 
@@ -63,6 +64,21 @@ static Nodo *buscar_propia(const Modulo *m, const char *nombre)
     return NULL;
 }
 
+static Nodo *buscar_global(const Modulo *m, const char *nombre)
+{
+    const ListaNodos *declaraciones = &m->programa->programa.declaraciones;
+    for (size_t i = 0; i < declaraciones->cantidad; i++)
+        if (declaraciones->elementos[i]->clase == NODO_DECL_VAR &&
+            iguales(declaraciones->elementos[i]->decl_var.nombre, nombre))
+            return declaraciones->elementos[i];
+    return NULL;
+}
+
+static bool es_const(const Nodo *declaracion)
+{
+    return declaracion->clase == NODO_DECL_VAR && declaracion->decl_var.constante;
+}
+
 static bool exporta(const Modulo *m, const char *nombre)
 {
     const ListaNodos *exports = &m->programa->programa.exports;
@@ -90,6 +106,18 @@ static _Noreturn void error_no_existe(const Modulo *m, const char *que, const ch
     error_linea(linea, "%s %s no existe", que, nombre);
 }
 
+static _Noreturn void error_no_existe_variable(const Modulo *m, const char *nombre, int linea)
+{
+    for (size_t i = 0; i < m->cantidad_imports; i++)
+    {
+        const Nodo *n = buscar_global(m->imports[i], nombre);
+        if (n != NULL && es_const(n))
+            error_linea(linea, "la const %s esta en \"%s\", pero no aparece en su export",
+                        nombre, m->imports[i]->nombre);
+    }
+    error_linea(linea, "la variable %s no existe", nombre);
+}
+
 static Nodo *buscar_variable(const Semantico *s, const char *nombre)
 {
     for (size_t i = s->cantidad; i > 0; i--)
@@ -100,8 +128,14 @@ static Nodo *buscar_variable(const Semantico *s, const char *nombre)
 
 static void agregar_variable(Semantico *s, Nodo *n)
 {
-    if (buscar_variable(s, nombre_variable(n)) != NULL)
-        error_linea(n->linea, "ya hay una variable que se llama %s", nombre_variable(n));
+    const char *nombre = nombre_variable(n);
+    if (buscar_variable(s, nombre) != NULL)
+    {
+        for (size_t i = 0; i < s->modulo->cantidad_imports; i++)
+            if (buscar_variable(s, nombre) == buscar_global(s->modulo->imports[i], nombre))
+                error_linea(n->linea, "%s ya viene del import \"%s\"", nombre, s->modulo->imports[i]->nombre);
+        error_linea(n->linea, "ya hay una variable que se llama %s", nombre);
+    }
 
     if (s->cantidad == s->capacidad)
     {
@@ -222,21 +256,11 @@ static void comprobar_que_cabe(const Nodo *n, TipoDato tipo)
 
 // TAMANOS
 
-static bool es_const(const Nodo *declaracion)
-{
-    return declaracion->clase == NODO_DECL_VAR && declaracion->decl_var.constante;
-}
-
 // Las const globales valen aunque esten mas abajo
 static Nodo *buscar_para_tamano(const Semantico *s, const char *nombre)
 {
     Nodo *n = buscar_variable(s, nombre);
-    const ListaNodos *declaraciones = &s->modulo->programa->programa.declaraciones;
-    for (size_t i = 0; n == NULL && i < declaraciones->cantidad; i++)
-        if (declaraciones->elementos[i]->clase == NODO_DECL_VAR &&
-            iguales(declaraciones->elementos[i]->decl_var.nombre, nombre))
-            n = declaraciones->elementos[i];
-    return n;
+    return n != NULL ? n : buscar_global(s->modulo, nombre);
 }
 
 static void mirar_const(const Semantico *s, Nodo *declaracion);
@@ -307,7 +331,7 @@ static void culpar(const Semantico *s, const Nodo *n, int linea)
     const char *nombre = n->variable.nombre;
     const Nodo *declaracion = buscar_para_tamano(s, nombre);
     if (declaracion == NULL)
-        error_linea(linea, "la variable %s no existe", nombre);
+        error_no_existe_variable(s->modulo, nombre, linea);
     if (!es_const(declaracion))
         error_linea(linea, "%s no es const, y aqui es el tamano de un array (si tiene que cambiar, "
                            "declara el array sin tamano, como f32[] v, y usa redim)", nombre);
@@ -520,8 +544,15 @@ static TipoDato analizar_binario(Semantico *s, Nodo *n, TipoDato esperado)
     TipoDato t = tipo_simple(tipo_aritmetico(izquierda->tipo.base, derecha->tipo.base));
     if (operador == OP_DIV || operador == OP_RESTO)
         comprobar_division(derecha, t);
-    if (operador == OP_POT && es_entero(t) && t.base != TIPO_U64)
-        t.base = TIPO_I64;
+    if (operador == OP_POT && es_entero(t))
+    {
+        // 2 ** -1 es 0.5
+        Entero exponente;
+        if (valor_constante(derecha, &exponente) && exponente < 0)
+            t.base = TIPO_F64;
+        else if (t.base != TIPO_U64)
+            t.base = TIPO_I64;
+    }
     return t;
 }
 
@@ -818,6 +849,15 @@ static TipoDato analizar_casteo(Semantico *s, Nodo *n, TipoDato destino)
     return destino;
 }
 
+static TipoDato analizar_a_str(Semantico *s, Nodo *n)
+{
+    TipoDato letras = { .base = TIPO_CHAR, .forma = { .cantidad = 1, .abierta = true } };
+    if (n->llamada.argumentos.cantidad != 1)
+        error_linea(n->linea, "a_str necesita un solo valor");
+    analizar_valor_abierto(s, n->llamada.argumentos.elementos[0], letras);
+    return tipo_simple(TIPO_STR);
+}
+
 static TipoDato analizar_llamada(Semantico *s, Nodo *n)
 {
     const char *nombre = n->llamada.nombre;
@@ -825,6 +865,8 @@ static TipoDato analizar_llamada(Semantico *s, Nodo *n)
 
     if (iguales(nombre, "len"))
         return analizar_len(s, n);
+    if (iguales(nombre, "a_str"))
+        return analizar_a_str(s, n);
     if (tipo_casteo(nombre) != TIPO_NINGUNO)
         return analizar_casteo(s, n, tipo_simple(tipo_casteo(nombre)));
     if (iguales(nombre, "out") || iguales(nombre, "redim"))
@@ -859,7 +901,7 @@ static TipoDato analizar(Semantico *s, Nodo *n, TipoDato esperado)
     case NODO_VARIABLE:
         n->variable.declaracion = buscar_variable(s, n->variable.nombre);
         if (n->variable.declaracion == NULL)
-            error_linea(n->linea, "la variable %s no existe", n->variable.nombre);
+            error_no_existe_variable(s->modulo, n->variable.nombre, n->linea);
         n->tipo = n->variable.declaracion->tipo;
         break;
     case NODO_INDICE:
@@ -1578,9 +1620,14 @@ static void comprobar_nombres(const Modulo *m)
         const char *nombre = exports->elementos[i]->export.nombre;
         if (iguales(nombre, "main"))
             error_linea(exports->elementos[i]->linea, "main no se puede exportar");
-        if (buscar_propia(m, nombre) == NULL)
+        const Nodo *propia = buscar_propia(m, nombre), *global = buscar_global(m, nombre);
+        if (propia == NULL && global == NULL)
             error_linea(exports->elementos[i]->linea,
-                        "export: en este fichero no hay ninguna funcion ni struct que se llame %s", nombre);
+                        "export: en este fichero no hay ninguna funcion, struct ni const que se llame %s", nombre);
+        if (propia == NULL && !es_const(global))
+            error_linea(exports->elementos[i]->linea, "%s no es const: no se puede exportar", nombre);
+        if (propia != NULL && global != NULL && es_const(global))
+            error_linea(exports->elementos[i]->linea, "export: en este fichero hay dos cosas que se llaman %s", nombre);
     }
 
     for (size_t i = 0; i < m->cantidad_imports; i++)
@@ -1673,6 +1720,21 @@ static void comprobar_main(const Modulo *principal)
         error_linea(n->linea, "main tiene que ser i32 main() o i32 main(i32 argc, str[] argv)");
 }
 
+static void agregar_importadas(Semantico *s)
+{
+    for (size_t i = 0; i < s->modulo->cantidad_imports; i++)
+    {
+        const Modulo *m = s->modulo->imports[i];
+        const ListaNodos *exports = &m->programa->programa.exports;
+        for (size_t j = 0; j < exports->cantidad; j++)
+        {
+            Nodo *n = buscar_global(m, exports->elementos[j]->export.nombre);
+            if (n != NULL && es_const(n) && buscar_variable(s, n->decl_var.nombre) != n)
+                agregar_variable(s, n);
+        }
+    }
+}
+
 void semantico_main(Modulos *modulos)
 {
     Semantico s = {0};
@@ -1685,6 +1747,7 @@ void semantico_main(Modulos *modulos)
 
         s.cantidad = 0;
         comprobar_nombres(s.modulo);
+        agregar_importadas(&s);
         resolver_cabeceras(&s);
 
         // En orden: una global solo ve las de antes

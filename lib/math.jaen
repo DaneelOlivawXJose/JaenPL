@@ -1,0 +1,123 @@
+// Constantes y variables globales
+const f64 PI = 3.141592653589793
+
+f64 horner_sin(f64 r):
+    // Taylor órden 7 centrado en 0
+    f64 u = r * r
+    ret r * (1.0 + u * (-1.0 / 6.0 + u * (1.0 / 120.0 + u * (-1.0 / 5040.0 + u * (1.0 / 362880.0)))))
+end  
+
+f64 horner_cos(f64 r):
+    // Taylor órden 8 centrado en 0
+    f64 u = r * r
+    ret 1.0 + u * (-1.0 / 2.0 + u * (1.0 / 24.0 + u * (-1.0 / 720.0 + u * (1.0 / 40320.0))))
+end
+
+f64 sin(f64 ang):
+    // Reducir entre [-pi/4, pi/4] 
+    // Ver cuantos cuartos de vuelta da
+    i32 cuartos_vuelta = a_i32(ang / (PI/2))
+    //out("Cuartos de vuelta: {cuartos_vuelta}\n")
+
+    f64 ang_red = ang - cuartos_vuelta*(PI/2)
+
+    f64 q = ((cuartos_vuelta % 4) + 4) % 4
+    f64 sin_v
+    if q == 0:
+        sin_v = horner_sin(ang_red)
+    elsif q == 1:
+        sin_v = horner_cos(ang_red)
+    elsif q == 2:
+        sin_v = -horner_sin(ang_red)
+    elsif q == 3:
+        sin_v = -horner_cos(ang_red)
+    end
+
+    ret sin_v
+end
+
+f64 cos(f64 ang):
+    // Reducir entre [-pi/4, pi/4] 
+    // Ver cuantos cuartos de vuelta da
+    i32 cuartos_vuelta = a_i32(ang / (PI/2))
+    //out("Cuartos de vuelta: {cuartos_vuelta}\n")
+
+    f64 ang_red = ang - cuartos_vuelta*(PI/2)
+
+    f64 q = ((cuartos_vuelta % 4) + 4) % 4
+    f64 sin_v
+    if q == 0:
+        sin_v = horner_cos(ang_red)
+    elsif q == 1:
+        sin_v = -horner_sin(ang_red)
+    elsif q == 2:
+        sin_v = -horner_cos(ang_red)
+    elsif q == 3:
+        sin_v = -horner_sin(ang_red)
+    end
+
+    ret sin_v
+end
+
+f64 abs(f64 a):
+    if a >= 0.0:
+        ret a
+    else:
+        ret -a
+    end
+end
+
+// Raíces enesimas
+// Newton raphson
+f64 raiz_n(f64 x, i16 n):
+    // Validaciones iniciales rapidas
+    if n == 0:
+        // de momento negativo hasta implementar NaN
+        ret -1.0
+    end
+    
+    if n < 0:
+        ret 1.0 / raiz_n(x, -n)
+    end
+
+    if x == 0.0:
+        ret 0.0
+    end
+
+    if n == 1:
+        ret x
+    end
+
+    // Numeros negativos
+    if (x < 0.0):
+        if (n % 2 == 0):
+            // Raiz par de un numero negativo no existe
+            ret -1.0
+        end
+
+        ret -raiz_n(-x, n)
+    end
+
+
+    f64 r
+    f64 r_anterior = r
+    f64 tolerancia = 10**(-15)
+    // Estimacion inicial
+    if x > 1.0:
+        r = x / n
+    else:
+        r = 1.0
+    end
+    
+    while(abs(r - r_anterior) > tolerancia * abs(r)):
+        r_anterior = r
+        f64 r_pow_nmenos1 = r**(n-1)
+
+        r = ((n - 1) * r + x / r_pow_nmenos1) / n
+    end
+     
+    ret r
+end
+
+// Exportar
+export PI, sin, cos, raiz_n

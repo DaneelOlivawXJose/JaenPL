@@ -1,0 +1,81 @@
+i32 long_hasta_char(str s, char c):
+    i32 i = 0
+    while i < len(s) && s[i] != c:
+        i++
+    end
+    ret i
+end
+
+f64 char_a_f64(char c):
+    ret c - '0'
+end
+
+i16 char_a_i16(char c):
+    ret c - '0'
+end
+
+i32 char_a_i32(char c):
+    ret c - '0'
+end
+
+str substr(str s, i32 inicio, i32 fin):
+    char[] r
+    redim(r, [fin - inicio + 1])
+    for i from inicio to fin:
+        r[i - inicio] = s[i]
+    end
+    ret a_str(r)
+end
+
+i16 str_a_i16(str s):
+    // Numero negativo
+    i16 inicio = 0
+    i16 signo = 1
+    if s[0] == '-':
+        inicio = 1
+        signo = -1
+    end
+
+    i16 final
+    for i from inicio to len(s) - 1:
+        final = final + char_a_i16(s[i]) * a_i16((10 ** (len(s) - i - 1)))
+    end
+
+    ret final * signo
+end
+
+i32 str_a_i32(str s):
+    // Numero negativo
+    i32 inicio = 0
+    i32 signo = 1
+    if s[0] == '-':
+        inicio = 1
+        signo = -1
+    end
+
+    i32 final
+    for i from inicio to len(s) - 1:
+        final = final + char_a_i32(s[i]) * a_i32((10 ** (len(s) - i - 1)))
+    end
+
+    ret final * signo
+end
+
+f64 str_a_f64(str s):
+    i32 long_entera = long_hasta_char(s, '.')
+    str parte_entera = substr(s, 0, long_entera - 1)
+    i32 final = str_a_i32(parte_entera)
+
+    if (long_entera != len(s)):
+        // va con decimal
+        i32 pot = 1
+        for i from long_entera + 1 to len(s) - 1:
+            final = final + char_a_f64(s[i]) * (10 ** (-a_f64(pot)))
+            pot++
+        end
+    end
+
+    ret final
+end
+
+export str_a_f64, str_a_i16, str_a_i32, long_hasta_char, char_a_i16, char_a_i32, char_a_f64, substr

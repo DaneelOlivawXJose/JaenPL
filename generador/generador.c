@@ -97,26 +97,25 @@ static const char *const PRELUDIO =
     "}\n"
     "#endif\n"
     "\n"
-    "static inline uint64_t jaen_pot_u(uint64_t base, int64_t exponente)\n"
+    "static inline uint64_t jaen_pot_u(uint64_t base, int64_t exponente, const char *linea)\n"
     "{\n"
-    "    if (exponente < 0)\n"
-    "        return base == 1;\n"
+    "    if (exponente < 0 && base != 1) {\n"
+    "        fflush(stdout);\n"
+    "        fprintf(stderr, \"ERROR linea %s: un entero no se puede elevar a %lld: pasa la base a decimal, con a_f64\\n\", linea, (long long)exponente);\n"
+    "        exit(1);\n"
+    "    }\n"
     "    uint64_t r = 1;\n"
     "    for (; exponente > 0; exponente /= 2, base *= base)\n"
     "        if (exponente % 2 == 1)\n"
     "            r *= base;\n"
     "    return r;\n"
     "}\n"
-    "static inline int64_t jaen_pot_i(int64_t base, int64_t exponente)\n"
+    "static inline int64_t jaen_pot_i(int64_t base, int64_t exponente, const char *linea)\n"
     "{\n"
     "    if (exponente < 0 && base == -1)\n"
     "        return exponente % 2 == 0 ? 1 : -1;\n"
-    "    return (int64_t)jaen_pot_u((uint64_t)base, exponente);\n"
+    "    return (int64_t)jaen_pot_u((uint64_t)base, exponente, linea);\n"
     "}\n"
-    "#define jaen_pot(a, b) _Generic((a) + (b),                                 \\\n"
-    "    float: powf, double: pow,                                              \\\n"
-    "    unsigned long: jaen_pot_u, unsigned long long: jaen_pot_u,             \\\n"
-    "    default: jaen_pot_i)((a), (b))\n"
     "\n"
     "static inline void jaen_rellenar(char *e, size_t cuantos, const void *inicial, size_t bytes, bool cero)\n"
     "{\n"
@@ -212,6 +211,49 @@ static const char *const PRELUDIO =
     "    void *e;\n"
     "    memcpy(&e, vista, sizeof e);\n"
     "    free(e);\n"
+    "}\n"
+    "static const char *jaen_texto(const char *e, int64_t largo)\n"
+    "{\n"
+    "    typedef struct Texto { struct Texto *otro; size_t hash; char t[]; } Texto;\n"
+    "    static Texto **tabla;\n"
+    "    static size_t huecos, cuantos;\n"
+    "\n"
+    "    const char *cero = largo > 0 ? memchr(e, 0, (size_t)largo) : NULL;\n"
+    "    size_t bytes = cero != NULL ? (size_t)(cero - e) : largo > 0 ? (size_t)largo : 0;\n"
+    "    if (bytes == 0)\n"
+    "        return \"\";\n"
+    "    size_t hash = 2166136261u;\n"
+    "    for (size_t i = 0; i < bytes; i++)\n"
+    "        hash = (hash ^ (unsigned char)e[i]) * 16777619u;\n"
+    "    for (Texto *x = huecos > 0 ? tabla[hash % huecos] : NULL; x != NULL; x = x->otro)\n"
+    "        if (x->hash == hash && strncmp(x->t, e, bytes) == 0 && x->t[bytes] == 0)\n"
+    "            return x->t;\n"
+    "\n"
+    "    size_t nuevos = cuantos < huecos ? huecos : huecos == 0 ? 64 : huecos * 2;\n"
+    "    Texto **nueva = nuevos == huecos ? tabla : calloc(nuevos, sizeof *nueva);\n"
+    "    Texto *x = malloc(sizeof *x + bytes + 1);\n"
+    "    if (nueva == NULL || x == NULL) {\n"
+    "        fflush(stdout);\n"
+    "        fprintf(stderr, \"ERROR: no hay memoria para mas textos\\n\");\n"
+    "        exit(1);\n"
+    "    }\n"
+    "    for (size_t i = 0; nueva != tabla && i < huecos; i++)\n"
+    "        for (Texto *y = tabla[i], *otro; y != NULL; y = otro) {\n"
+    "            otro = y->otro;\n"
+    "            y->otro = nueva[y->hash % nuevos];\n"
+    "            nueva[y->hash % nuevos] = y;\n"
+    "        }\n"
+    "    if (nueva != tabla)\n"
+    "        free(tabla);\n"
+    "    tabla = nueva;\n"
+    "    huecos = nuevos;\n"
+    "    cuantos++;\n"
+    "    memcpy(x->t, e, bytes);\n"
+    "    x->t[bytes] = 0;\n"
+    "    x->hash = hash;\n"
+    "    x->otro = tabla[hash % huecos];\n"
+    "    tabla[hash % huecos] = x;\n"
+    "    return x->t;\n"
     "}\n";
 
 // AYUDAS
@@ -711,6 +753,9 @@ static void generar_argumento(Generador *g, const Nodo *n, const Nodo *parametro
     }
 }
 
+static const TipoDato LETRAS = { .base = TIPO_CHAR, .forma = { .cantidad = 1, .abierta = true } };
+
+// a_str guarda cada texto distinto una sola vez, y no lo libera hasta el final
 static void generar_llamada(Generador *g, const Nodo *n)
 {
     const ListaNodos *argumentos = &n->llamada.argumentos;
@@ -726,6 +771,13 @@ static void generar_llamada(Generador *g, const Nodo *n)
         escribir(g, "((%s)", tipo_base_c(destino, n->linea));
         generar_expresion(g, argumentos->elementos[0]);
         escribir(g, ")");
+        return;
+    }
+    if (f == NULL && strcmp(n->llamada.nombre, "a_str") == 0)
+    {
+        escribir(g, "({ jaen_vista1_char jaen_v = ");
+        generar_vista(g, argumentos->elementos[0], LETRAS);
+        escribir(g, "; jaen_texto(jaen_v.e, jaen_v.n[0]); })%s", temporal ? "; })" : "");
         return;
     }
     if (f == NULL && !es_array(argumentos->elementos[0]->tipo))
@@ -780,7 +832,8 @@ static void generar_binario(Generador *g, const Nodo *n)
     bool potencia = n->binario.operador == OP_POT;
 
     if (potencia)
-        escribir(g, "jaen_pot(");
+        escribir(g, n->tipo.base == TIPO_F32 ? "powf(" : n->tipo.base == TIPO_F64 ? "pow(" :
+                    n->tipo.base == TIPO_U64 ? "jaen_pot_u(" : "jaen_pot_i(");
     else
         escribir(g, n->tipo.base == TIPO_BOOL ? "(bool)(" : "(");
 
@@ -790,6 +843,11 @@ static void generar_binario(Generador *g, const Nodo *n)
     else
         escribir(g, " %s ", simbolo_operador(n->binario.operador));
     generar_expresion(g, n->binario.derecha);
+    if (potencia && es_entero(n->tipo))
+    {
+        escribir(g, ", ");
+        escribir_linea(g, n->linea);
+    }
     escribir(g, ")");
 }
 
@@ -1192,6 +1250,7 @@ void generador_main(const Modulos *modulos, FILE *salida)
     escribir(&g, "%s\n", PRELUDIO);
 
     // Tipos
+    definir_tipo(&g, LETRAS, 0);
     for (size_t i = 0; i < modulos->cantidad; i++)
     {
         errores_fichero(modulos->elementos[i]->nombre);

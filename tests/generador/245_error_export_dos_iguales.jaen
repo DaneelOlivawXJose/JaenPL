@@ -1,0 +1,7 @@
+const u8 f = 1
+void f():
+end
+i32 main():
+    ret 0
+end
+export f

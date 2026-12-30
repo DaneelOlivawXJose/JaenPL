@@ -1,0 +1,5 @@
+import "modulos/constantes"
+i32 main():
+    out(OCULTA)
+    ret 0
+end

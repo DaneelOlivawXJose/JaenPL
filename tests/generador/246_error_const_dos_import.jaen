@@ -1,0 +1,5 @@
+import "modulos/constantes"
+import "modulos/repite_n"
+i32 main():
+    ret 0
+end
